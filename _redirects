@@ -1,0 +1,5 @@
+# Ancienne page « Manifeste » remplacée par « À propos »
+/manifeste       /a-propos  301
+/manifeste.html  /a-propos  301
+# Ancienne adresse du CV
+/images/CV_A4_UX_compressed.pdf  /essam-libert-cv.pdf  301

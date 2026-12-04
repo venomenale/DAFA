@@ -1,352 +1,129 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="dark">
+<html lang="fr">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MCZVBHXH2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3MCZVBHXH2', { anonymize_ip: true });
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mentions légales, vie privée et accessibilité | Essam Libert</title>
+    <meta name="description" content="Mentions légales, politique de vie privée et déclaration d'accessibilité (WCAG 2.2 AA) du portfolio d'Essam Libert, UX/UI designer junior à Liège.">
+    <link rel="canonical" href="https://essamlibert.com/legal">
+    <meta name="theme-color" content="#070709">
+    <meta name="color-scheme" content="dark">
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mentions légales et politique de confidentialité RGPD du portfolio Essam Libert, UX Designer basé à Liège, Belgique.">
-    <meta name="robots" content="noindex, follow">
-    <title>Mentions Légales & RGPD | Essam Libert · UX Designer Liège</title>
-    <link rel="canonical" href="https://essamlibert.com/legal.html"/>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Essam Libert">
+    <meta property="og:locale" content="fr_BE">
+    <meta property="og:url" content="https://essamlibert.com/legal">
+    <meta property="og:title" content="Mentions légales, vie privée et accessibilité | Essam Libert">
+    <meta property="og:description" content="Mentions légales, vie privée et déclaration d'accessibilité du portfolio d'Essam Libert.">
+    <meta property="og:image" content="https://essamlibert.com/images/og-essam-libert.png">
+    <meta property="og:image:alt" content="Essam Libert, UX/UI Designer junior — accessibilité numérique (WCAG 2.2 AA), Liège.">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
-
-    <link rel="preload" href="css/bootstrap.min.css" as="style">
-    <link rel="preload" href="css/style.css?v=6" as="style">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=6">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" media="print" onload="this.media='all'">
-
-    <style>
-    body.apple-theme{background-color:#070709!important;color:#e4e4e9!important;}
-    .text-muted{color:#8e8e93!important;}
-    .section-label{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#00f2ff;opacity:.8;}
-    .text-gradient{background:linear-gradient(90deg,#00f2ff,#7b61ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-
-    /* Legal cards */
-    .legal-card{
-        background:rgba(255,255,255,.04);
-        border:1px solid rgba(255,255,255,.08);
-        border-radius:20px;
-        padding:2rem 2rem;
-        margin-bottom:1.25rem;
-        transition:border-color .25s;
-    }
-    .legal-card:hover{border-color:rgba(0,242,255,.18);}
-    .legal-card h2{
-        font-size:1.1rem;
-        font-weight:700;
-        color:#e4e4e9;
-        margin-bottom:1rem;
-        display:flex;
-        align-items:center;
-        gap:.65rem;
-    }
-    .legal-card h2 .num{
-        display:inline-flex;align-items:center;justify-content:center;
-        width:28px;height:28px;border-radius:50%;
-        background:rgba(0,242,255,.12);
-        border:1px solid rgba(0,242,255,.2);
-        font-size:.75rem;font-weight:700;
-        color:#00f2ff;flex-shrink:0;
-    }
-    .legal-card p, .legal-card li{
-        color:rgba(255,255,255,.65);
-        font-size:.95rem;
-        line-height:1.7;
-    }
-    .legal-card strong{color:rgba(255,255,255,.85);}
-    .legal-card a{color:#00f2ff;text-decoration:none;}
-    .legal-card a:hover{text-decoration:underline;}
-    .legal-card ul{padding-left:1.2rem;}
-    .legal-card ul li{margin-bottom:.55rem;}
-    .service-row{
-        display:flex;align-items:flex-start;gap:.75rem;
-        padding:.75rem 1rem;
-        background:rgba(255,255,255,.03);
-        border:1px solid rgba(255,255,255,.06);
-        border-radius:12px;
-        margin-bottom:.5rem;
-    }
-    .service-row .svc-icon{
-        font-size:1.1rem;color:#00f2ff;flex-shrink:0;margin-top:2px;
-    }
-    .service-row p{margin:0;font-size:.88rem;color:rgba(255,255,255,.6);}
-    .service-row strong{color:rgba(255,255,255,.85);font-size:.9rem;}
-    .right-badge{
-        display:inline-flex;align-items:center;gap:.5rem;
-        padding:.4rem .9rem;border-radius:999px;
-        background:rgba(0,242,255,.08);border:1px solid rgba(0,242,255,.18);
-        font-size:.82rem;color:#00f2ff;margin:.2rem;
-    }
-
-    /* Footer */
-    footer .text-white-50{color:rgba(255,255,255,.72)!important;}
-    footer a.text-white-50:hover{color:#fff!important;}
-    </style>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css?v=7">
 </head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<body class="apple-theme d-flex flex-column min-vh-100">
-
-<a href="#main-content" class="skip-link">Aller au contenu</a>
-<header>
-<nav class="nav-island" id="main-nav" aria-label="Navigation principale">
-    <a href="/">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</nav>
-<button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-</button>
-<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu principal">
-    <a href="/">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</div>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/case-study">Étude de cas</a></li>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/essam-libert-cv.pdf">CV (PDF, 45 Ko)</a></li>
+            <li><a href="mailto:info@essamlibert.com">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<main id="main-content" class="flex-grow-1">
+<main id="contenu" tabindex="-1">
 
-<!-- HERO -->
-<section class="pt-5 pb-4" style="background:linear-gradient(180deg,#070709 0%,#09090e 100%);position:relative;overflow:hidden;">
-    <div aria-hidden="true" style="position:absolute;width:600px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.04) 0%,transparent 70%);top:-10%;right:-5%;pointer-events:none;"></div>
-    <div class="container pt-5 mt-3 pb-2">
-        <span class="section-label d-block mb-3">Informations légales · Mai 2026</span>
-        <h1 class="display-4 fw-bold mb-3" style="letter-spacing:-.02em;">Mentions Légales <span class="text-gradient">&amp; RGPD</span></h1>
-        <p class="fs-5 mb-0" style="color:rgba(255,255,255,.55);max-width:600px;">
-            Ce document décrit qui gère ce site, quelles données sont collectées et comment, et quels sont vos droits en vertu du droit belge et du RGPD européen.
-        </p>
-    </div>
-</section>
-
-<!-- CONTENU -->
-<section class="py-5" style="background:#070709;">
-    <div class="container" style="max-width:860px;">
-
-        <!-- 1. Éditeur -->
-        <div class="legal-card">
-            <h2><span class="num">1</span>Éditeur du site</h2>
-            <div class="service-row">
-                <i class="bi bi-person-fill svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>Essam Libert</strong>
-                    <p>Particulier · Portfolio étudiant et projet personnel<br>
-                    Amay, Province de Liège, Belgique<br>
-                    <a href="mailto:info@essamlibert.com">info@essamlibert.com</a> · <a href="tel:+32492617614">+32 492 61 76 14</a></p>
-                </div>
-            </div>
-            <p class="mt-2 mb-0">Ce site est un portfolio personnel présentant des travaux de design UX/UI et, en particulier, le projet <strong>DAFA</strong> (prototype d'application mobile). Il n'a pas de vocation commerciale directe et n'effectue aucune transaction financière.</p>
+    <section class="page-hero" aria-labelledby="titre-page">
+        <div class="container container-narrow">
+            <span class="eyebrow">Informations légales</span>
+            <h1 id="titre-page">Mentions légales, vie privée et accessibilité</h1>
+            <p class="lead">Qui publie ce site, ce qu'il fait (et ne fait pas) de vos données, et où il en est en matière d'accessibilité.</p>
         </div>
+    </section>
 
-        <!-- 2. Hébergement -->
-        <div class="legal-card">
-            <h2><span class="num">2</span>Hébergement</h2>
-            <div class="service-row">
-                <i class="bi bi-server svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>GitHub Pages · GitHub, Inc.</strong>
-                    <p>88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis<br>
-                    <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">pages.github.com</a> · Politique de confidentialité GitHub : <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">docs.github.com</a></p>
-                </div>
-            </div>
-            <p class="mb-0">GitHub peut collecter des données techniques de base (adresses IP, logs d'accès) dans le cadre de l'infrastructure d'hébergement, conformément à sa propre politique de confidentialité.</p>
-        </div>
-
-        <!-- 3. Propriété intellectuelle -->
-        <div class="legal-card">
-            <h2><span class="num">3</span>Propriété intellectuelle</h2>
-            <p>L'ensemble du contenu de ce site (textes, maquettes, captures d'écran du prototype DAFA, visuels, code source) est la propriété exclusive d'Essam Libert, sauf mention contraire explicite.</p>
-            <p>Toute reproduction, distribution, modification ou utilisation à des fins commerciales sans autorisation écrite préalable est strictement interdite, sous réserve des exceptions légales prévues par le droit belge en matière de droit d'auteur (Loi du 30 juin 1994 relative au droit d'auteur).</p>
-            <p class="mb-0">Les bibliothèques open-source utilisées (Bootstrap, Three.js) sont soumises à leurs licences respectives (MIT). Le prototype DAFA visible dans le case study est un projet personnel non commercialisé.</p>
-        </div>
-
-        <!-- 4. Services tiers -->
-        <div class="legal-card">
-            <h2><span class="num">4</span>Services tiers intégrés</h2>
-            <p>Ce site fait appel aux services externes suivants. Chacun peut collecter des données selon sa propre politique :</p>
-
-            <div class="service-row">
-                <i class="bi bi-bar-chart-fill svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>Google Analytics 4 (GA4) · Google LLC</strong>
-                    <p>Mesure d'audience anonymisée. Les adresses IP sont tronquées avant tout traitement (<code>anonymize_ip: true</code>). Aucune donnée personnelle identifiable n'est transmise à des fins publicitaires. Politique : <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></p>
-                </div>
-            </div>
-
-            <div class="service-row">
-                <i class="bi bi-envelope-fill svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>Formspree · Formspree, Inc.</strong>
-                    <p>Traitement des soumissions du formulaire de liste d'attente (case study). Les données saisies (e-mail) sont transmises à Formspree pour acheminement vers l'adresse e-mail du propriétaire du site. Politique : <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">formspree.io/legal/privacy-policy</a></p>
-                </div>
-            </div>
-
-            <div class="service-row">
-                <i class="bi bi-diagram-3-fill svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>jsDelivr CDN · ProspectOne Sp. z o.o.</strong>
-                    <p>Chargement des bibliothèques Bootstrap, Bootstrap Icons et Three.js via un réseau de distribution. jsDelivr peut collecter des logs d'accès anonymes. Politique : <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsdelivr.com/terms/privacy-policy</a></p>
-                </div>
-            </div>
-
-            <div class="service-row">
-                <i class="bi bi-fonts svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>Google Fonts · Google LLC</strong>
-                    <p>Police Inter chargée depuis les serveurs de Google. Google peut recevoir l'adresse IP du visiteur lors de la requête de chargement de la police. Politique : <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></p>
-                </div>
-            </div>
-
-            <div class="service-row">
-                <i class="bi bi-grid-fill svc-icon" aria-hidden="true"></i>
-                <div>
-                    <strong>Figma · Figma, Inc.</strong>
-                    <p>Le prototype interactif DAFA est hébergé sur la plateforme Figma. Un lien externe est fourni ; en y accédant, vous êtes soumis aux conditions de Figma. Politique : <a href="https://www.figma.com/privacy" target="_blank" rel="noopener noreferrer">figma.com/privacy</a></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 5. Données personnelles collectées -->
-        <div class="legal-card">
-            <h2><span class="num">5</span>Données personnelles collectées</h2>
-            <p>Les seules données personnelles collectées activement sur ce site proviennent du <strong>formulaire de liste d'attente</strong> (page Case Study) :</p>
-            <ul>
-                <li><strong>Adresse e-mail</strong> · pour vous notifier de l'ouverture de la liste d'attente DAFA</li>
+    <div class="container container-narrow section" >
+        <nav aria-label="Sur cette page">
+            <ul class="toc" role="list">
+                <li><a href="#mentions">Mentions légales</a></li>
+                <li><a href="#vie-privee">Vie privée</a></li>
+                <li><a href="#accessibilite">Déclaration d'accessibilité</a></li>
             </ul>
-            <p><strong>Base légale (RGPD art. 6) :</strong> consentement explicite de l'utilisateur lors de l'envoi du formulaire.</p>
-            <p><strong>Finalité :</strong> informer les personnes intéressées du lancement ou de l'évolution du projet DAFA.</p>
-            <p class="mb-0"><strong>Durée de conservation :</strong> les données sont conservées au maximum <strong>2 ans</strong> à compter de l'inscription. Aucune donnée n'est revendue à des tiers ni utilisée à des fins publicitaires.</p>
-        </div>
+        </nav>
 
-        <!-- 6. Cookies -->
-        <div class="legal-card">
-            <h2><span class="num">6</span>Cookies et traceurs</h2>
-            <p>Ce site dépose un nombre minimal de cookies techniques et analytiques :</p>
-            <div class="table-responsive mb-3">
-                <table class="table table-sm" style="font-size:.87rem;color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.08);">
-                    <thead style="color:rgba(255,255,255,.85);">
-                        <tr>
-                            <th scope="col">Nom / Service</th>
-                            <th scope="col">Finalité</th>
-                            <th scope="col">Durée</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>_ga</code>, <code>_ga_*</code> (Google Analytics)</td>
-                            <td>Mesure d'audience anonymisée (pages vues, durée de session)</td>
-                            <td>13 mois</td>
-                        </tr>
-                        <tr>
-                            <td>Aucun cookie publicitaire</td>
-                            <td colspan="2">Ce site ne dépose aucun cookie de ciblage ou de reciblage publicitaire.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="mb-0">Vous pouvez refuser ou supprimer les cookies Google Analytics via l'extension officielle : <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">tools.google.com/dlpage/gaoptout</a>.</p>
-        </div>
+        <!-- Mentions légales -->
+        <section class="card legal-section" id="mentions" aria-labelledby="titre-mentions">
+            <h2 id="titre-mentions">Mentions légales</h2>
 
-        <!-- 7. Vos droits RGPD -->
-        <div class="legal-card">
-            <h2><span class="num">7</span>Vos droits (RGPD)</h2>
-            <p>Conformément au Règlement (UE) 2016/679 et à la loi belge du 30 juillet 2018 relative à la protection des personnes physiques à l'égard des traitements de données à caractère personnel, vous disposez des droits suivants :</p>
-            <div class="d-flex flex-wrap gap-2 mb-3">
-                <span class="right-badge"><i class="bi bi-eye me-1" aria-hidden="true"></i>Accès (art. 15)</span>
-                <span class="right-badge"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Rectification (art. 16)</span>
-                <span class="right-badge"><i class="bi bi-trash me-1" aria-hidden="true"></i>Effacement (art. 17)</span>
-                <span class="right-badge"><i class="bi bi-pause-circle me-1" aria-hidden="true"></i>Limitation (art. 18)</span>
-                <span class="right-badge"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Opposition (art. 21)</span>
-                <span class="right-badge"><i class="bi bi-download me-1" aria-hidden="true"></i>Portabilité (art. 20)</span>
-            </div>
-            <p>Pour exercer l'un de ces droits, contactez : <a href="mailto:info@essamlibert.com">info@essamlibert.com</a>. Une réponse sera apportée dans un délai maximum de <strong>30 jours</strong>.</p>
-            <p class="mb-0">En cas de réclamation non résolue, vous pouvez saisir l'<strong>Autorité de Protection des Données (APD)</strong> belge :<br>
-            Rue de la Presse 35, 1000 Bruxelles · <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a> · <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener noreferrer">autoriteprotectiondonnees.be</a></p>
-        </div>
+            <h3>Éditeur</h3>
+            <p>Essam Libert, à titre personnel. Ce site est un portfolio personnel, sans vocation commerciale : il ne vend rien et n'effectue aucune transaction.</p>
+            <p>Contact : <a href="mailto:info@essamlibert.com">info@essamlibert.com</a></p>
 
-        <!-- 8. Liens hypertextes -->
-        <div class="legal-card">
-            <h2><span class="num">8</span>Liens hypertextes</h2>
-            <p>Ce site contient des liens vers des sites tiers (LinkedIn, Figma, GitHub). Ces liens sont fournis à titre informatif uniquement. Essam Libert ne contrôle pas le contenu de ces sites externes et décline toute responsabilité quant à leur contenu, leur disponibilité ou leur politique de confidentialité.</p>
-            <p class="mb-0">Tout lien entrant vers ce site est autorisé, à condition de ne pas déformer ou détourner son contenu.</p>
-        </div>
+            <h3>Hébergement</h3>
+            <p>Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
 
-        <!-- 9. Responsabilité -->
-        <div class="legal-card">
-            <h2><span class="num">9</span>Limitation de responsabilité</h2>
-            <p>Ce site est un portfolio personnel fourni en l'état. Les informations présentées sont susceptibles d'évoluer sans préavis. Essam Libert ne saurait être tenu responsable des dommages directs ou indirects résultant de l'utilisation du site ou de son inaccessibilité temporaire.</p>
-            <p class="mb-0">Le prototype DAFA présenté est un projet conceptuel non commercialisé. Les données, personas et exemples utilisés dans le case study sont fictifs ou anonymisés.</p>
-        </div>
+            <h3>Propriété intellectuelle</h3>
+            <p>Les textes, images et visuels de ce site appartiennent à Essam Libert, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite, sous réserve des exceptions prévues par le droit belge. La police de caractères Inter est utilisée sous licence SIL Open Font License.</p>
 
-        <!-- 10. Droit applicable -->
-        <div class="legal-card">
-            <h2><span class="num">10</span>Droit applicable et juridiction</h2>
-            <p class="mb-0">Les présentes mentions légales sont régies par le droit belge. Tout litige relatif à leur interprétation relève de la compétence des tribunaux de l'arrondissement judiciaire de <strong>Liège (Belgique)</strong>, sauf disposition légale impérative contraire.</p>
-        </div>
+            <h3>Liens vers d'autres sites</h3>
+            <p>Ce site renvoie vers LinkedIn. Je ne contrôle pas son contenu ni sa politique de confidentialité.</p>
 
-        <!-- Retour -->
-        <div class="text-center mt-5 mb-3">
-            <a href="/" class="btn btn-outline-light rounded-pill px-5 py-3 fw-bold">
-                <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Retour à l'accueil
-            </a>
-        </div>
+            <h3>Droit applicable</h3>
+            <p class="mb-0">Ces mentions sont régies par le droit belge.</p>
+        </section>
 
+        <!-- Vie privée -->
+        <section class="card legal-section" id="vie-privee" aria-labelledby="titre-vie-privee">
+            <h2 id="titre-vie-privee">Vie privée</h2>
+
+            <h3>Ce que ce site ne fait pas</h3>
+            <ul>
+                <li>Aucune mesure d'audience, aucun outil de statistiques.</li>
+                <li>Aucun cookie, ni technique, ni publicitaire.</li>
+                <li>Aucun formulaire : rien de ce que vous tapez n'est collecté.</li>
+                <li>Aucun contenu chargé depuis un autre site : les polices et les images sont hébergées ici.</li>
+            </ul>
+
+            <h3>Hébergement</h3>
+            <p>Pour afficher les pages et protéger le site contre les attaques, l'hébergeur Cloudflare traite des données techniques de connexion (adresse IP, navigateur, page demandée), selon sa propre <a href="https://www.cloudflare.com/fr-fr/privacypolicy/" hreflang="fr">politique de confidentialité</a>.</p>
+
+            <h3>Si vous m'écrivez</h3>
+            <p>Si vous m'envoyez un e-mail, je l'utilise uniquement pour vous répondre. Il n'est ni transmis à des tiers, ni utilisé à d'autres fins, et il est supprimé 12 mois après notre dernier échange.</p>
+
+            <h3>Vos droits</h3>
+            <p>Vous pouvez demander l'accès, la rectification ou l'effacement de vos données en écrivant à <a href="mailto:info@essamlibert.com">info@essamlibert.com</a>. Je réponds dans un délai d'un mois.</p>
+            <p class="mb-0">En cas de désaccord, vous pouvez vous adresser à l'<a href="https://www.autoriteprotectiondonnees.be" hreflang="fr">Autorité de protection des données</a> (Belgique).</p>
+        </section>
+
+        <!-- Déclaration d'accessibilité -->
+        <section class="card legal-section" id="accessibilite" aria-labelledby="titre-accessibilite">
+            <h2 id="titre-accessibilite">Déclaration d'accessibilité</h2>
+            <p>Ce site vise la conformité au niveau <strong>AA des WCAG 2.2</strong>.</p>
+            <p>Dernière vérification : <time datetime="2026-12-04">4 décembre 2026</time>, sur toutes les pages, avec Lighthouse, axe et une navigation complète au clavier, sur ordinateur (1280 px de large) et sur petit écran (320 px de large).</p>
+            <p>Résultat : aucun défaut détecté par axe, un score Lighthouse de 100 en accessibilité sur chaque page, et tous les liens atteignables au clavier avec un focus visible. Le site n'a pas encore été testé avec un lecteur d'écran.</p>
+            <p class="mb-0">Si vous rencontrez une difficulté d'accès à un contenu, écrivez-moi à <a href="mailto:info@essamlibert.com">info@essamlibert.com</a> : je vous répondrai et corrigerai.</p>
+        </section>
     </div>
-</section>
 
 </main>
 
-<footer class="py-5 border-top mt-auto" style="background:#05050a;border-color:rgba(255,255,255,.1)!important;">
-    <div class="container">
-        <div class="row g-4 mb-4">
-            <div class="col-md-4">
-                <p class="fw-bold mb-1">ESSAM LIBERT</p>
-                <p class="small text-white-50 mb-3">UX Designer · Liège, Belgique</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Navigation</p>
-                <div class="d-flex flex-column gap-2">
-                    <a href="/" class="small text-white-50 text-decoration-none">Accueil</a>
-                    <a href="case-study.html" class="small text-white-50 text-decoration-none">Case Study</a>
-                    <a href="manifeste.html" class="small text-white-50 text-decoration-none">Manifeste</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Retrouvez-moi</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-                <a href="https://www.linkedin.com/in/essam-libert-b0673a38b" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn
-                </a>
-                <a href="https://www.figma.com/proto/SWCbHvDAKlID6yNduDaMsR/DAFA_App_Master_V3_Essam?node-id=145-176&scaling=scale-down&hide-ui=1" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-play-circle" aria-hidden="true"></i>Prototype DAFA
-                </a>
-            </div>
-        </div>
-        <div class="border-top pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-color:rgba(255,255,255,.1)!important;">
-            <p class="small text-white-50 mb-0">&copy; 2026 Essam Libert.</p>
-            <a href="legal.html" class="small text-white-50 text-decoration-none">Mentions Légales &amp; RGPD</a>
-        </div>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-copy">© 2026 Essam Libert</p>
+        <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/essam-libert-b0673a38b">LinkedIn</a></li>
+            <li><a href="mailto:info@essamlibert.com">info@essamlibert.com</a></li>
+            <li><a href="/cv">CV (version web)</a></li>
+            <li><a href="/legal" aria-current="page">Mentions légales &amp; accessibilité</a></li>
+        </ul>
     </div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-
 </body>
 </html>
