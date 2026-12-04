@@ -24,7 +24,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.css?v=7">
+    <link rel="stylesheet" href="/css/style.css?v=8">
 
     <script type="application/ld+json">
     {
@@ -48,7 +48,7 @@
             <li><a href="/">Accueil</a></li>
             <li><a href="/case-study" aria-current="page">Étude de cas</a></li>
             <li><a href="/a-propos">À propos</a></li>
-            <li><a href="/essam-libert-cv.pdf">CV (PDF, 45 Ko)</a></li>
+            <li><a href="/essam-libert-cv.pdf">CV<span class="visually-hidden"> (PDF, 45 Ko)</span></a></li>
             <li><a href="mailto:info@essamlibert.com">Contact</a></li>
         </ul>
     </nav>
@@ -79,7 +79,7 @@
                 </div>
                 <div>
                     <dt>Outils</dt>
-                    <dd>React et TypeScript, Supabase, Cloudflare Pages, Claude Code (IA pour le développement), Vitest pour les tests, Lighthouse et un scanner d'accessibilité dans la chaîne de mise en ligne.</dd>
+                    <dd>React et TypeScript, Supabase, Cloudflare Pages, Claude Code (IA pour le développement), Vitest pour les tests, un scanner d'accessibilité dans la chaîne de mise en ligne, Lighthouse pour les mesures.</dd>
                 </div>
             </dl>
         </div>
@@ -213,13 +213,13 @@
                         <span class="card-num" aria-hidden="true">2</span>
                         <h3>Des cibles tactiles d'au moins 44 px</h3>
                         <p class="soft">Elles se touchent facilement, même avec un tremblement ou une seule main libre.</p>
-                        <p class="small soft"><strong>Dans DAFA :</strong> les choix d'état du check-up font au moins 44 px de haut, et la case «&nbsp;J'ai remis la facture&nbsp;» se coche en touchant n'importe où sur la ligne.</p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> les choix d'état du check-up font au moins 44 px de haut, et la case «&nbsp;Je remets la facture originale avec l'appareil&nbsp;» se coche en touchant n'importe où sur la ligne.</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">3</span>
                         <h3>Une étiquette sur chaque icône seule</h3>
                         <p class="soft">Le lecteur d'écran lit une étiquette pour chaque icône qui n'a pas de texte.</p>
-                        <p class="small soft"><strong>Dans DAFA :</strong> la petite croix sur une photo est lue «&nbsp;Retirer la photo 2&nbsp;». Le curseur d'état est lu «&nbsp;État déclaré : Très bon, 8 sur 10&nbsp;».</p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> la petite croix sur une photo est lue «&nbsp;Retirer la photo 2&nbsp;». Le curseur d'état est lu «&nbsp;État déclaré : Très bon état, 8 sur 10&nbsp;».</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">4</span>
@@ -291,7 +291,7 @@
                 <span class="eyebrow">Bilan</span>
                 <h2 id="titre-appris">Ce que j'ai appris</h2>
                 <ol class="learned">
-                    <li><strong>Mesurer avant d'affirmer</strong> : je pensais l'accueil de DAFA à 100 sur Lighthouse, la mesure a dit 95. J'ai corrigé avant de l'écrire.</li>
+                    <li><strong>Mesurer avant d'affirmer</strong> : je pensais l'accueil de DAFA à 100 sur Lighthouse, la mesure a dit 95. J'ai corrigé, puis remesuré : 100.</li>
                     <li><strong>Un contrôle automatique attrape les oublis, pas tout</strong> : un bouton trop petit lui avait échappé. L'accessibilité se pense dès la conception, puis se vérifie à la main.</li>
                     <li><strong>Un parcours se juge de bout en bout, jamais écran par écran</strong> : une incohérence isolée est souvent une pièce pas encore reliée.</li>
                 </ol>
