@@ -1,1210 +1,324 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="dark">
+<html lang="fr">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MCZVBHXH2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3MCZVBHXH2');
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Étude de Cas UX — DAFA | Essam Libert, Designer Alternance Liège</title>
-    <meta name="description" content="Étude de cas UX complet : DAFA, application mobile anti-marketing pour achats tech éclairés. Recherche utilisateur, prototypage Figma, démarche documentée étape par étape.">
-    <link rel="canonical" href="https://essamlibert.com/case-study.html"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DAFA — étude de cas UX/UI et accessibilité | Essam Libert</title>
+    <meta name="description" content="Étude de cas DAFA : une application d'environ 40 écrans, en français et en anglais, conçue pour l'accessibilité (WCAG 2.2 AA, 100/100 Lighthouse). Méthode, parcours et décisions.">
+    <link rel="canonical" href="https://essamlibert.com/case-study">
+    <meta name="theme-color" content="#070709">
+    <meta name="color-scheme" content="dark">
+
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://essamlibert.com/case-study.html">
-    <meta property="og:title" content="Étude de Cas UX — DAFA | Essam Libert">
-    <meta property="og:description" content="Comment transformer la frustration d'un achat tech raté en application mobile ? Étude de cas UX complète : recherche, idéation, prototype V3.">
-    <meta property="og:image" content="https://essamlibert.com/images/DAFA.webp">
+    <meta property="og:site_name" content="Essam Libert">
     <meta property="og:locale" content="fr_BE">
+    <meta property="og:url" content="https://essamlibert.com/case-study">
+    <meta property="og:title" content="DAFA — étude de cas UX/UI et accessibilité | Essam Libert">
+    <meta property="og:description" content="Savoir avant d'acheter si ses appareils vont fonctionner ensemble : méthode, parcours, décisions et accessibilité d'une application complète et bilingue.">
+    <meta property="og:image" content="https://essamlibert.com/images/og-essam-libert.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Essam Libert, UX/UI Designer junior — accessibilité numérique (WCAG 2.2 AA), Liège.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Étude de Cas UX — DAFA | Essam Libert">
-    <meta name="twitter:description" content="Comment transformer la frustration d'un achat tech raté en application mobile ? Étude de cas UX complète.">
-    <meta name="twitter:image" content="https://essamlibert.com/images/DAFA.webp">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="preload" href="css/bootstrap.min.css" as="style">
-    <link rel="preload" href="css/style.css?v=6" as="style">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=6">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" media="print" onload="this.media='all'">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css?v=7">
 
-    <script type="importmap">
+    <script type="application/ld+json">
     {
-      "imports": {
-        "three":         "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "DAFA — savoir avant d'acheter si ses appareils vont fonctionner ensemble",
+      "description": "Étude de cas UX/UI et accessibilité de l'application DAFA.",
+      "url": "https://essamlibert.com/case-study",
+      "inLanguage": "fr-BE",
+      "author": {"@type": "Person", "name": "Essam Libert", "url": "https://essamlibert.com/"}
     }
     </script>
-
-    <style>
-    body.apple-theme{background-color:#070709!important;color:#e4e4e9!important;}
-    .text-muted{color:#8e8e93!important;}
-    .shadow-sm{box-shadow:0 1px 8px rgba(0,0,0,.55)!important;}
-    .shadow-2xl{box-shadow:0 40px 100px rgba(0,0,0,.72)!important;}
-    .text-gradient{background:linear-gradient(90deg,#00f2ff,#7b61ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .section-label{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#00f2ff;opacity:.8;}
-    .stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem .75rem;text-align:center;transition:border-color .25s;}
-    .stat-card:hover{border-color:rgba(0,242,255,.35);}
-    .stat-num{font-weight:800;background:linear-gradient(135deg,#00f2ff,#7b61ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;font-size:clamp(1.5rem,3vw,2.2rem);}
-    .persona-img-wrap{background:#0a0a0f;overflow:hidden;display:flex;align-items:center;justify-content:center;max-height:280px;border-bottom:1px solid rgba(255,255,255,.07);}
-    .persona-img-wrap img{width:100%;height:auto;max-height:280px;object-fit:contain;display:block;}
-    .phone-glow{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:120px;height:24px;background:radial-gradient(ellipse,rgba(0,242,255,.22) 0%,transparent 70%);filter:blur(10px);pointer-events:none;}
-    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
-    .reveal.visible{opacity:1;transform:none;}
-    footer .text-white-50{color:rgba(255,255,255,.72)!important;}
-    footer a.text-white-50:hover{color:#fff!important;}
-    @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
-    blockquote.border-start{color:rgba(255,255,255,.8);}
-    </style>
 </head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<body class="apple-theme d-flex flex-column min-vh-100">
-<div id="scroll-progress" style="position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#00f2ff,#7b61ff);width:0%;z-index:9999;transition:width .1s linear;" aria-hidden="true"></div>
-
-<a href="#main-content" class="skip-link">Aller au contenu</a>
-<header>
-<nav class="nav-island" id="main-nav" aria-label="Navigation principale">
-    <a href="/">Accueil</a>
-    <a href="case-study.html" class="nav-active" aria-current="page">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</nav>
-<button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-</button>
-<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu principal">
-    <a href="/">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</div>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/case-study" aria-current="page">Étude de cas</a></li>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/essam-libert-cv.pdf">CV (PDF, 750 Ko)</a></li>
+            <li><a href="mailto:info@essamlibert.com">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<main id="main-content" class="flex-grow-1">
+<main id="contenu" tabindex="-1">
 
-<!-- PHASE 1 : DÉCOUVERTE -->
-<section class="pt-5 mt-5" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#07070e 0%,#0b0b14 100%);">
-    <div aria-hidden="true" style="position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.045) 0%,transparent 70%);top:-10%;right:-5%;pointer-events:none;"></div>
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <span class="badge bg-primary rounded-pill px-3 py-2 mb-4 text-uppercase tracking-widest d-inline-block">Phase 1 · Découverte</span>
-        <div class="row g-5 align-items-start">
-            <div class="col-lg-5">
-                <h1 class="display-5 fw-bold mb-4">Tout le monde a déjà vécu ça.</h1>
-                <p class="fs-5 mb-3" style="color:rgba(255,255,255,.65);">
-                    Vous êtes en train d'acheter un produit tech. Il semble parfait. Vous n'êtes pas sûr qu'il soit compatible avec ce que vous avez déjà à la maison. Vous lisez les avis, vous lisez la description, vous lisez le comparatif. Deux heures plus tard, vous n'êtes toujours pas sûr.
-                </p>
-                <p class="fs-5 mb-4" style="color:rgba(255,255,255,.65);">
-                    Alors vous achetez quand même. Et vous découvrez le problème en le déballant.
-                </p>
-                <blockquote class="border-start border-primary border-4 ps-4 my-4 fs-5 fst-italic">
-                    "J'ai passé 3 mois dans cette situation. L'information existait. Mais elle était structurée pour vous décourager de chercher et vous orienter vers l'achat impulsif."
+    <!-- En-tête de l'étude de cas -->
+    <section class="case-hero" aria-labelledby="titre-page">
+        <div class="container">
+            <span class="eyebrow">Étude de cas</span>
+            <h1 id="titre-page" class="fade-in">DAFA — savoir avant d'acheter si ses appareils vont fonctionner ensemble</h1>
+            <p class="lead prose fade-in fade-in-2">Une application qui répond à une question simple : les appareils que j'ai, ou que je vais acheter, vont-ils bien fonctionner ensemble ?</p>
+
+            <h2 class="eyebrow mt-lg">En bref</h2>
+            <dl class="summary">
+                <div>
+                    <dt>Rôle</dt>
+                    <dd>Conception produit de bout en bout : recherche, parcours, système de design, accessibilité, spécifications. <span class="todo">[À CONFIRMER : formulation du travail à deux et du rôle de l'IA]</span></dd>
+                </div>
+                <div>
+                    <dt>Durée</dt>
+                    <dd>2025 – aujourd'hui <span class="todo">[À CONFIRMER : mois de début]</span></dd>
+                </div>
+                <div>
+                    <dt>Résultat</dt>
+                    <dd>Une application d'environ 40 écrans, en français et en anglais, 100/100 en accessibilité, retenue par l'incubateur VentureLab (novembre 2026).</dd>
+                </div>
+                <div>
+                    <dt>Outils</dt>
+                    <dd><span class="todo">[À CONFIRMER : liste exacte des outils]</span></dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- 2. Le problème -->
+    <section class="section section-alt" aria-labelledby="titre-probleme">
+        <div class="container">
+            <div class="prose">
+                <span class="eyebrow">Le problème</span>
+                <h2 id="titre-probleme">Chaque appareil fonctionne seul. Ensemble, souvent non.</h2>
+                <blockquote class="story-quote">
+                    <p>J'avais acheté du matériel qui ne fonctionnait pas comme annoncé. J'ai cherché pendant près de quatre mois et dépensé environ 250 € en accessoires inutiles. Quand j'ai enfin compris la cause, j'ai constaté qu'elle n'était écrite sur aucune fiche produit.</p>
                 </blockquote>
+                <p>Une télévision, une barre de son, une console, un câble : chacun fonctionne seul, mais mis bout à bout, souvent non, et personne ne dit pourquoi. C'est un problème qui coûte de l'argent à beaucoup de gens sans qu'ils le sachent.</p>
+                <p class="todo">[À CONFIRMER : citations publiques de forums, uniquement si elles sont réelles (texte exact et site), sans nom d'utilisateur. Sinon, ce bloc est supprimé.]</p>
             </div>
-            <div class="col-lg-7">
-                <div class="p-4 p-md-5 rounded-5 mb-4" style="background:rgba(0,242,255,.04);border:1px solid rgba(0,242,255,.12);">
-                    <h2 class="fw-bold mb-3 h4" style="color:#00f2ff;">Le problème identifié</h2>
-                    <p class="fs-5 mb-0" style="color:rgba(255,255,255,.7);">Les fiches techniques sont rédigées par des équipes marketing, pas des ingénieurs. Les termes techniques sont utilisés comme arguments de vente, sans jamais expliquer si les produits fonctionnent vraiment ensemble. L'acheteur se retrouve seul face à une <strong style="color:#e4e4e9;">asymétrie d'information volontaire</strong>.</p>
-                </div>
-                <div class="p-4 rounded-5" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);">
-                    <h3 class="fw-bold mb-3 h6" style="color:rgba(255,255,255,.85);">Ce problème, vous n'êtes pas seul à le vivre</h3>
-                    <div class="d-flex align-items-start gap-3 mb-3">
-                        <i class="bi bi-chat-square-text-fill fs-5 mt-1 flex-shrink-0" style="color:rgba(0,242,255,.8);" aria-hidden="true"></i>
-                        <p class="mb-0" style="color:rgba(255,255,255,.6);"><strong style="color:rgba(255,255,255,.85);">Reddit tech</strong> : des milliers de fils avec des gens qui ont acheté sans vérifier et qui cherchent de l'aide après coup.</p>
+        </div>
+    </section>
+
+    <!-- 3. Mon rôle -->
+    <section class="section" aria-labelledby="titre-role">
+        <div class="container">
+            <div class="prose">
+                <span class="eyebrow">Mon rôle</span>
+                <h2 id="titre-role">Ce que j'ai fait sur DAFA</h2>
+                <ul>
+                    <li>Recherche du besoin</li>
+                    <li>Cartographie des parcours</li>
+                    <li>Conception des écrans</li>
+                    <li>Système de design</li>
+                    <li>Exigences d'accessibilité</li>
+                    <li>Rédaction des spécifications</li>
+                    <li>Pilotage d'outils d'IA pour construire l'application</li>
+                </ul>
+                <p class="todo">[À CONFIRMER : comment présenter honnêtement la collaboration à deux (qui fait quoi) et la place du développement assisté par IA.]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Un parcours raconté de A à Z -->
+    <section class="section section-alt" aria-labelledby="titre-parcours">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow">Un parcours de A à Z</span>
+                <h2 id="titre-parcours">Vendre un appareil d'occasion</h2>
+                <p class="lead">Pour chaque étape : le problème, ma décision, et ce que j'ai écarté.</p>
+                <p class="todo">[À CONFIRMER : Essam valide, corrige et complète les décisions ci-dessous, et fournit une capture par étape.]</p>
+            </div>
+
+            <ol class="steps">
+                <li class="step">
+                    <figure>
+                        <div class="shot-placeholder">Capture à fournir : le check-up guidé de l'appareil</div>
+                        <figcaption>Étape 1 · Le check-up avant publication</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Un check-up guidé avant de publier l'annonce</h3>
+                        <dl class="decision">
+                            <div class="is-problem"><dt>Le problème</dt><dd>L'acheteur d'occasion ne sait pas ce qu'il achète.</dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Le vendeur passe en revue l'appareil point par point avant publication.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>La description libre, qui laisse tout à la bonne volonté du vendeur.</dd></div>
+                        </dl>
                     </div>
-                    <div class="d-flex align-items-start gap-3 mb-3">
-                        <i class="bi bi-star-half fs-5 mt-1 flex-shrink-0" style="color:rgba(0,242,255,.8);" aria-hidden="true"></i>
-                        <p class="mb-0" style="color:rgba(255,255,255,.6);"><strong style="color:rgba(255,255,255,.85);">Avis Amazon, Fnac 2-3 étoiles</strong> : le même motif encore et encore. "Fonctionne mais pas comme annoncé", "incompatible avec mon setup".</p>
+                </li>
+                <li class="step">
+                    <figure>
+                        <div class="shot-placeholder">Capture à fournir : le choix de la remise en main propre</div>
+                        <figcaption>Étape 2 · La remise de l'appareil</figcaption>
+                    </figure>
+                    <div>
+                        <h3>La remise en main propre plutôt que la livraison</h3>
+                        <dl class="decision">
+                            <div class="is-problem"><dt>Le problème</dt><dd>La peur d'être arnaqué, des deux côtés.</dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>L'acheteur voit l'appareil avant que le paiement soit libéré au vendeur.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>L'envoi postal, qui déplace le risque sans le résoudre.</dd></div>
+                        </dl>
                     </div>
-                    <div class="d-flex align-items-start gap-3">
-                        <i class="bi bi-search fs-5 mt-1 flex-shrink-0" style="color:rgba(0,242,255,.8);" aria-hidden="true"></i>
-                        <p class="mb-0" style="color:rgba(255,255,255,.6);"><strong style="color:rgba(255,255,255,.85);">Google</strong> : des millions de recherches du type "compatible PS5 projecteur 4K", le problème va bien au-delà d'un cas isolé.</p>
+                </li>
+                <li class="step">
+                    <figure>
+                        <div class="shot-placeholder">Capture à fournir : le profil vendeur et ses repères positifs</div>
+                        <figcaption>Étape 3 · Choisir à qui acheter</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Mettre en avant le bon vendeur, ne jamais pointer le mauvais</h3>
+                        <dl class="decision">
+                            <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER : le problème de départ]</span></dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Des repères positifs (échelons, remise rapide) plutôt que des marques négatives.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>Afficher les litiges en public, ce qui fait fuir sans aider à choisir.</dd></div>
+                        </dl>
                     </div>
+                </li>
+                <li class="step">
+                    <figure>
+                        <div class="shot-placeholder">Capture à fournir : étape 4 du parcours</div>
+                        <figcaption>Étape 4 · <span class="todo">[À CONFIRMER]</span></figcaption>
+                    </figure>
+                    <div>
+                        <h3><span class="todo">[À CONFIRMER : 4e décision, facultative]</span></h3>
+                        <dl class="decision">
+                            <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                        </dl>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 5. L'accessibilité, dès la conception -->
+    <section class="section" aria-labelledby="titre-a11y">
+        <div class="container">
+            <div class="highlight">
+                <span class="eyebrow">Accessibilité</span>
+                <h2 id="titre-a11y">L'accessibilité, dès la conception</h2>
+                <p class="lead prose">Six règles appliquées à chaque écran, pas une vérification de dernière minute.</p>
+
+                <ol class="rules">
+                    <li class="card">
+                        <span class="card-num" aria-hidden="true">1</span>
+                        <h3>De vrais boutons</h3>
+                        <p class="soft">Jamais une zone cliquable bricolée : un vrai bouton est annoncé comme tel et s'utilise au clavier.</p>
+                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                    </li>
+                    <li class="card">
+                        <span class="card-num" aria-hidden="true">2</span>
+                        <h3>Des cibles tactiles d'au moins 44 px</h3>
+                        <p class="soft">Assez grandes pour être touchées sans viser, même avec un tremblement ou une main occupée.</p>
+                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                    </li>
+                    <li class="card">
+                        <span class="card-num" aria-hidden="true">3</span>
+                        <h3>Une étiquette sur chaque icône seule</h3>
+                        <p class="soft">Une icône sans texte reçoit une étiquette lue à voix haute par le lecteur d'écran.</p>
+                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                    </li>
+                    <li class="card">
+                        <span class="card-num" aria-hidden="true">4</span>
+                        <h3>Une étiquette liée à chaque champ</h3>
+                        <p class="soft">Chaque champ de formulaire dit ce qu'il attend, même quand on ne le voit pas.</p>
+                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                    </li>
+                    <li class="card">
+                        <span class="card-num" aria-hidden="true">5</span>
+                        <h3>La couleur ne parle jamais seule</h3>
+                        <p class="soft">Une information portée par une couleur l'est aussi par un texte ou une icône.</p>
+                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                    </li>
+                    <li class="card">
+                        <span class="card-num" aria-hidden="true">6</span>
+                        <h3>Les animations s'arrêtent sur demande</h3>
+                        <p class="soft">La préférence « réduire les animations » du téléphone est respectée.</p>
+                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                    </li>
+                </ol>
+
+                <h3 class="mt-lg">La preuve</h3>
+                <div class="grid grid-2 align-center">
+                    <div class="prose">
+                        <p class="soft">Un contrôle automatique bloque toute mise en ligne qui ajouterait un défaut d'accessibilité, et il est à <strong>0 erreur</strong>. Score Lighthouse en accessibilité : <strong>100/100</strong>.</p>
+                        <p class="todo">[À CONFIRMER : un test réel avec VoiceOver ou NVDA a-t-il été fait ? Si oui, raconter un problème trouvé et sa correction ; sinon, ce paragraphe est supprimé.]</p>
+                    </div>
+                    <figure class="mb-0">
+                        <div class="shot-placeholder wide">Capture à fournir : rapport Lighthouse de DAFA (le texte alternatif donnera les quatre scores)</div>
+                        <figcaption class="small muted">Rapport Lighthouse de DAFA</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- PHASE 2 : DÉFINITION -->
-<section class="py-5" style="position:relative;overflow:hidden;background:#070709;">
-    <div aria-hidden="true" style="position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(123,97,255,.055) 0%,transparent 70%);top:10%;left:-10%;pointer-events:none;"></div>
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <span class="badge bg-primary rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest">Phase 2 · Définition</span>
-        <h2 class="display-5 fw-bold mb-2">Qui est vraiment touché ?</h2>
-        <p class="fs-5 mb-5" style="color:rgba(255,255,255,.6);max-width:600px;">
-            Deux profils réels, observés dans les forums et les retours produits. Deux situations différentes, même problème à la base.
-        </p>
-        <div class="row g-4 mb-5">
-            <!-- Thomas -->
-            <div class="col-lg-6">
-                <div class="rounded-5 overflow-hidden h-100" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);">
-                    <div class="persona-img-wrap">
-                        <img src="images/projecteur.JPG" alt="Fiche produit d'un projecteur avec titre confus et specs contradictoires" loading="lazy">
-                    </div>
-                    <div class="p-4 pt-3" style="background:rgba(0,242,255,.04);border-bottom:1px solid rgba(0,242,255,.1);">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:3rem;height:3rem;background:linear-gradient(135deg,#00f2ff,#7b61ff);">
-                            <span class="fw-bold" style="font-size:1.1rem;color:#070709;">T</span>
-                        </div>
-                        <h3 class="fw-bold mb-1 h4">Thomas, 28 ans</h3>
-                        <p class="small mb-0" style="color:rgba(255,255,255,.45);">Gamer semi-expert · Setup en évolution constante</p>
-                    </div>
-                    <div class="p-4">
-                        <p style="color:rgba(255,255,255,.65);">Thomas cherche un projecteur. Il tombe sur une fiche avec des dizaines de specs dans le titre, dont certaines se contredisent. Compatible PS5 ? Pas clair. 4K réel ou upscalé ? Impossible à savoir sans lire 15 avis. Il achète quand même. Il découvre le problème en le déballant.</p>
-                        <p class="fw-semibold small mb-2" style="color:rgba(255,255,255,.9);">Ce qui lui coûte</p>
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,59,48,.12);color:rgba(255,100,90,.9);border:1px solid rgba(255,59,48,.25);">Retours fréquents</span>
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,59,48,.12);color:rgba(255,100,90,.9);border:1px solid rgba(255,59,48,.25);">Bridage post-achat</span>
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,59,48,.12);color:rgba(255,100,90,.9);border:1px solid rgba(255,59,48,.25);">Heures perdues</span>
-                        </div>
-                        <p class="fw-semibold small mb-2" style="color:rgba(255,255,255,.9);">Ce qu'il voudrait</p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(52,199,89,.12);color:rgba(52,199,89,.9);border:1px solid rgba(52,199,89,.25);">Vérification rapide</span>
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(52,199,89,.12);color:rgba(52,199,89,.9);border:1px solid rgba(52,199,89,.25);">Verdict sans jargon</span>
-                        </div>
-                    </div>
+    <!-- 6. Le système de design -->
+    <section class="section section-alt" aria-labelledby="titre-systeme">
+        <div class="container">
+            <div class="grid grid-2 align-center">
+                <div class="prose">
+                    <span class="eyebrow">Système de design</span>
+                    <h2 id="titre-systeme">Une base commune pour 40 écrans</h2>
+                    <p class="soft">Deux thèmes, clair et sombre. Une palette de cinq couleurs tirée du logo. Des composants partagés, pour construire vite sans perdre en cohérence.</p>
                 </div>
-            </div>
-            <!-- Sophie -->
-            <div class="col-lg-6">
-                <div class="rounded-5 overflow-hidden h-100" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);">
-                    <div class="persona-img-wrap">
-                        <img src="images/robot.JPG" alt="Fiche produit d'un robot avec des specs incompréhensibles" loading="lazy">
-                    </div>
-                    <div class="p-4 pt-3" style="background:rgba(123,97,255,.05);border-bottom:1px solid rgba(123,97,255,.13);">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:3rem;height:3rem;background:linear-gradient(135deg,#e67e22,#d35400);">
-                            <span class="fw-bold" style="font-size:1.1rem;color:#fff;">S</span>
-                        </div>
-                        <h3 class="fw-bold mb-1 h4">Sophie, 42 ans</h3>
-                        <p class="small mb-0" style="color:rgba(255,255,255,.45);">Parent non-expert · Achat pour la maison</p>
-                    </div>
-                    <div class="p-4">
-                        <p style="color:rgba(255,255,255,.65);">Sophie cherche un robot pour la maison. La fiche parle de LiDAR, de mapping 3D, de 2600Pa. Elle ne sait pas ce que ça veut dire. Le vendeur lui dit "c'est le meilleur rapport qualité/prix". Elle achète. Le robot ne passe pas sous son canapé.</p>
-                        <p class="fw-semibold small mb-2" style="color:rgba(255,255,255,.9);">Ce qui lui coûte</p>
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,59,48,.12);color:rgba(255,100,90,.9);border:1px solid rgba(255,59,48,.25);">Specs incompréhensibles</span>
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,59,48,.12);color:rgba(255,100,90,.9);border:1px solid rgba(255,59,48,.25);">Conseil insuffisant</span>
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,59,48,.12);color:rgba(255,100,90,.9);border:1px solid rgba(255,59,48,.25);">Sentiment d'avoir été floué</span>
-                        </div>
-                        <p class="fw-semibold small mb-2" style="color:rgba(255,255,255,.9);">Ce qu'elle voudrait</p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(52,199,89,.12);color:rgba(52,199,89,.9);border:1px solid rgba(52,199,89,.25);">Langage simple</span>
-                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(52,199,89,.12);color:rgba(52,199,89,.9);border:1px solid rgba(52,199,89,.25);">Confiance dans l'achat</span>
-                        </div>
-                    </div>
-                </div>
+                <figure class="mb-0">
+                    <div class="shot-placeholder wide">Image à fournir : la palette et deux composants, dans les thèmes clair et sombre</div>
+                    <figcaption class="small muted">La palette et deux composants, dans les deux thèmes</figcaption>
+                </figure>
             </div>
         </div>
-        <div class="p-5 rounded-5 text-center mx-auto" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);max-width:720px;">
-            <p class="fw-bold small text-uppercase tracking-widest mb-2" style="color:#00f2ff;">La question de départ</p>
-            <p class="display-6 fw-bold mb-0">"Comment rendre une décision technique complexe aussi simple qu'un feu rouge ?"</p>
-        </div>
-    </div>
-</section>
+    </section>
 
-<!-- PHASE 3 : IDÉATION -->
-<section class="py-5" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#09080f 0%,#0a0810 100%);">
-    <div aria-hidden="true" style="position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(123,97,255,.05) 0%,transparent 70%);top:-10%;right:-10%;pointer-events:none;"></div>
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <span class="badge bg-primary rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest">Phase 3 · Idéation</span>
-        <h2 class="display-5 fw-bold mb-2">Les décisions de conception.</h2>
-        <p class="fs-5 mb-5" style="color:rgba(255,255,255,.6);max-width:600px;">Voici les trois décisions clés avec leur raisonnement.</p>
-
-        <!-- 8 badge cards -->
-        <div class="p-4 p-md-5 rounded-5 mb-5" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <p class="small fw-bold text-uppercase tracking-widest mb-4 text-center" style="color:rgba(255,255,255,.45);">Ce que chaque badge veut dire</p>
-            <div class="row g-3">
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.22);">
-                        <img src="images/1.PNG" alt="Badge 1" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(255,100,80,.9);">Badge 1</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Incompatible total</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.22);">
-                        <img src="images/2.PNG" alt="Badge 2" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(255,100,80,.9);">Badge 2</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Incompatible critique</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.22);">
-                        <img src="images/3.PNG" alt="Badge 3" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(255,100,80,.9);">Badge 3</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Fonctionne à peine</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(255,193,7,.07);border:1px solid rgba(255,193,7,.22);">
-                        <img src="images/4.PNG" alt="Badge 4" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(255,210,50,.9);">Badge 4</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Fonctionnel, limites importantes</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(255,193,7,.07);border:1px solid rgba(255,193,7,.22);">
-                        <img src="images/5.PNG" alt="Badge 5" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(255,210,50,.9);">Badge 5</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Correct, pas au plein potentiel</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(255,193,7,.07);border:1px solid rgba(255,193,7,.22);">
-                        <img src="images/6.PNG" alt="Badge 6" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(255,210,50,.9);">Badge 6</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Bon, une restriction mineure</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(52,199,89,.07);border:1px solid rgba(52,199,89,.22);">
-                        <img src="images/7.PNG" alt="Badge 7" style="width:48px;height:48px;object-fit:contain;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(52,199,89,.9);">Badge 7</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Très bon, limite légère</p>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-4 col-md-3">
-                    <div class="p-3 rounded-4 text-center h-100" style="background:rgba(52,199,89,.07);border:1px solid rgba(52,199,89,.22);">
-                        <img src="images/8.PNG" alt="Badge 8" style="height:48px;width:auto;" class="mb-2" loading="lazy">
-                        <p class="small fw-bold mb-0" style="color:rgba(52,199,89,.9);">Badge 8</p>
-                        <p class="mb-0 mt-1" style="color:rgba(255,255,255,.45);font-size:.7rem;">Performance maximale garantie</p>
-                    </div>
-                </div>
+    <!-- 7. Où en est le projet -->
+    <section class="section" aria-labelledby="titre-etat">
+        <div class="container">
+            <div class="prose">
+                <span class="eyebrow">Où en est le projet</span>
+                <h2 id="titre-etat">Aujourd'hui</h2>
+                <ol class="timeline">
+                    <li><span class="when">2025</span> <span class="soft">Début de la conception. <span class="todo">[À CONFIRMER : mois]</span></span></li>
+                    <li><time datetime="2026-11-03">3 novembre 2026</time> <span class="soft">Retenu par l'incubateur VentureLab (région liégeoise) : 45 heures d'accompagnement avec un coach.</span></li>
+                    <li><span class="when">Cet hiver</span> <span class="soft">Bêta auprès des premiers utilisateurs.</span></li>
+                </ol>
+                <p class="soft">Il n'y a pas encore de chiffres d'usage : la bêta commence cet hiver.</p>
             </div>
         </div>
+    </section>
 
-        <!-- 3 decision cards -->
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <div class="p-4 rounded-5 h-100" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);">
-                    <p class="small fw-bold text-uppercase tracking-widest mb-2" style="color:rgba(255,255,255,.4);">Décision 1 · Les badges</p>
-                    <h3 class="fw-bold mb-3 h5">Pourquoi des badges et pas une note sur 100 ?</h3>
-                    <div class="d-flex gap-2 mb-3">
-                        <img src="images/1.PNG" alt="" style="width:28px;height:28px;object-fit:contain;" aria-hidden="true">
-                        <img src="images/4.PNG" alt="" style="width:28px;height:28px;object-fit:contain;" aria-hidden="true">
-                        <img src="images/8.PNG" alt="" style="width:28px;height:28px;object-fit:contain;" aria-hidden="true">
-                    </div>
-                    <p class="small mb-0" style="color:rgba(255,255,255,.6);">Un score de 73% ne veut rien dire. Vous êtes obligé de réfléchir : c'est bien ou c'est mal ? Le badge 1, c'est "n'achetez pas". Le badge 8, c'est "parfait pour votre setup". Pas besoin de connaître la différence entre HDMI 2.0 et 2.1 pour comprendre. C'est fait pour tout le monde.</p>
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="p-4 rounded-5 h-100" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);">
-                    <p class="small fw-bold text-uppercase tracking-widest mb-2" style="color:rgba(255,255,255,.4);">Décision 2 · Le simulateur</p>
-                    <h3 class="fw-bold mb-3 h5">Pourquoi DAFA regarde votre setup entier et pas juste le produit ?</h3>
-                    <div class="p-3 rounded-4 mb-3" style="background:rgba(255,255,255,.05);">
-                        <div class="d-flex align-items-center gap-2 mb-2 small">
-                            <i class="bi bi-display" style="color:#00f2ff;" aria-hidden="true"></i>
-                            <span style="color:rgba(255,255,255,.75);">J'ai déjà : PS5 + écran 4K</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 mb-2 small">
-                            <i class="bi bi-plus-circle-fill text-success" aria-hidden="true"></i>
-                            <span style="color:rgba(255,255,255,.75);">J'envisage d'ajouter ce projecteur</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 small">
-                            <i class="bi bi-exclamation-triangle-fill text-warning" aria-hidden="true"></i>
-                            <span style="color:rgba(255,210,50,.9);">Votre câble actuel ne suivra pas</span>
-                        </div>
-                    </div>
-                    <p class="small mb-0" style="color:rgba(255,255,255,.6);">Le problème n'est presque jamais le produit seul. C'est ce qui se passe quand vous le branchez à ce que vous avez déjà. DAFA simule ça avant l'achat, comme un ami qui connaît la tech et qui vérifie tout pour vous.</p>
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="p-4 rounded-5 h-100" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);">
-                    <p class="small fw-bold text-uppercase tracking-widest mb-2" style="color:rgba(255,255,255,.4);">Décision 3 · Le vrai prix</p>
-                    <h3 class="fw-bold mb-3 h5">Pourquoi DAFA vous montre le prix réel avant l'achat ?</h3>
-                    <div class="p-3 rounded-4 mb-3" style="background:rgba(255,255,255,.05);">
-                        <div class="d-flex justify-content-between align-items-center mb-1 small">
-                            <span style="color:rgba(255,255,255,.6);">Le projecteur affiché</span><strong class="flex-shrink-0 ms-2">205,99 €</strong>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center mb-2 small" style="color:#ffc107;">
-                            <span class="me-2">+ Câble HDMI manquant</span><strong class="flex-shrink-0">+ 25 €</strong>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center small fw-bold pt-2" style="border-top:1px solid rgba(255,255,255,.09);">
-                            <span>Ce que ça vous coûte vraiment</span><strong class="flex-shrink-0 ms-2" style="color:#00f2ff;">230,99 €</strong>
-                        </div>
-                    </div>
-                    <p class="small mb-0" style="color:rgba(255,255,255,.6);">Personne ne vous dit que le projecteur à 205,99 € nécessite un câble à 25 € pour fonctionner. Vous le découvrez chez vous. DAFA vous le dit avant de payer.</p>
-                </div>
+    <!-- 8. Ce que j'ai appris -->
+    <section class="section section-alt" aria-labelledby="titre-appris">
+        <div class="container">
+            <div class="prose">
+                <span class="eyebrow">Bilan</span>
+                <h2 id="titre-appris">Ce que j'ai appris</h2>
+                <p class="todo">[À CONFIRMER : trois phrases, à écrire avec Essam.]</p>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- PHASE 4 : COMMENT ÇA FONCTIONNE -->
-<section class="py-5" style="position:relative;overflow:hidden;background:#0a0a0f;">
-    <div aria-hidden="true" style="position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.035) 0%,transparent 70%);bottom:-10%;right:-5%;pointer-events:none;"></div>
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <span class="badge bg-primary rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest">Phase 4 · Conception</span>
-        <h2 class="display-5 fw-bold mb-2">Toute la complexité disparaît.</h2>
-        <p class="fs-5 mb-5" style="color:rgba(255,255,255,.6);max-width:600px;">Vous n'en voyez jamais la couleur. Trois choses que DAFA fait dans votre dos pour que vous n'ayez rien à comprendre.</p>
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <div class="p-4 p-md-5 rounded-5 h-100" style="background:rgba(0,242,255,.04);border:1px solid rgba(0,242,255,.1);">
-                    <div class="d-flex align-items-center justify-content-center rounded-circle mb-4" style="width:3.5rem;height:3.5rem;background:rgba(0,242,255,.12);border:1px solid rgba(0,242,255,.2);">
-                        <i class="bi bi-file-earmark-text fs-4" style="color:#00f2ff;" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="fw-bold mb-3 h5">Vous décrivez ce que vous avez. DAFA lit les specs à votre place.</h3>
-                    <p style="color:rgba(255,255,255,.6);">Pas besoin de comprendre ce que signifie "HDMI 2.1 48Gbps" ou "DisplayPort 2.0". Vous dites simplement quels appareils vous avez chez vous. DAFA cherche, compare et analyse tout pour vous.</p>
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="p-4 p-md-5 rounded-5 h-100" style="background:rgba(123,97,255,.04);border:1px solid rgba(123,97,255,.12);">
-                    <div class="d-flex align-items-center justify-content-center rounded-circle mb-4" style="width:3.5rem;height:3.5rem;background:rgba(123,97,255,.12);border:1px solid rgba(123,97,255,.2);">
-                        <i class="bi bi-cpu fs-4" style="color:#7b61ff;" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="fw-bold mb-3 h5">DAFA teste la compatibilité à votre place, sans rien acheter.</h3>
-                    <p style="color:rgba(255,255,255,.6);">Avant DAFA, la seule façon de savoir si deux appareils fonctionnent ensemble, c'était d'acheter et de tester. DAFA simule cette vérification en quelques secondes. Vous voyez le résultat avant de sortir la carte.</p>
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="p-4 p-md-5 rounded-5 h-100" style="background:rgba(52,199,89,.04);border:1px solid rgba(52,199,89,.12);">
-                    <div class="d-flex align-items-center justify-content-center rounded-circle mb-4" style="width:3.5rem;height:3.5rem;background:rgba(52,199,89,.12);border:1px solid rgba(52,199,89,.2);">
-                        <i class="bi bi-receipt fs-4 text-success" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="fw-bold mb-3 h5">DAFA calcule la facture réelle, avant que vous arriviez à la caisse.</h3>
-                    <p style="color:rgba(255,255,255,.6);">Un produit n'est jamais seul. Il faut parfois des câbles, des adaptateurs, des accessoires. DAFA les identifie et les ajoute à la note avant votre achat. Plus de mauvaises surprises une fois chez vous.</p>
-                </div>
-            </div>
+    <!-- Fin de page -->
+    <section class="section" aria-labelledby="titre-contact">
+        <div class="container center">
+            <h2 id="titre-contact">Vous cherchez un designer qui pense accessibilité dès le départ ?</h2>
+            <p class="lead narrow-center">Disponible maintenant · Liège et environs, hybride ou télétravail.</p>
+            <ul class="btn-row justify-center" role="list">
+                <li><a class="btn btn-primary" href="mailto:info@essamlibert.com">Me contacter</a></li>
+                <li><a class="btn btn-outline" href="/essam-libert-cv.pdf">Télécharger mon CV (PDF, 750 Ko)</a></li>
+            </ul>
         </div>
-    </div>
-</section>
-
-<!-- BRIDGE -->
-<div class="py-4" style="background:#05050a;">
-    <div class="container text-center">
-        <p class="fs-5 mb-0" style="color:rgba(255,255,255,.45);">La démarche est posée. Voilà le produit qu'elle a construit.</p>
-    </div>
-</div>
-
-<!-- ANIMATION SPHERE DAFA -->
-<section id="dafa-particle-section" style="background:transparent;line-height:0;position:relative;">
-    <canvas id="dafa-canvas" aria-label="Sphere holographique DAFA interactive" role="img" style="display:block;width:100%;touch-action:none;"></canvas>
-    <p id="dafa-hint" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:500 9px 'Courier New',monospace;color:rgba(0,242,255,.28);letter-spacing:.14em;pointer-events:none;margin:0;white-space:nowrap;">DRAG · SCROLL · CLICK</p>
-    <div style="position:absolute;bottom:0;left:0;right:0;height:28%;background:linear-gradient(to bottom,transparent,#070709);pointer-events:none;z-index:3;"></div>
-</section>
-
-<!-- LE PRODUIT : DAFA -->
-<section class="py-5" style="position:relative;overflow:hidden;background:#070709;">
-    <div aria-hidden="true" style="position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.05) 0%,transparent 70%);top:-10%;right:-5%;pointer-events:none;"></div>
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-6">
-                <span class="badge bg-primary rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest">Le produit</span>
-                <h2 class="display-4 fw-bold tracking-tight mb-4">Votre bouclier anti-marketing.</h2>
-                <p class="fs-4 mb-4" style="color:rgba(255,255,255,.65);">
-                    DAFA, c'est l'ami qui connaît vraiment la tech. Vous lui montrez ce que vous voulez acheter. Il regarde si ça va fonctionner chez vous. Il vous dit combien ça va vraiment vous coûter. Et il le fait en quelques secondes.
-                </p>
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
-                            <i class="bi bi-cpu text-primary fs-2 mb-3 d-block" aria-hidden="true"></i>
-                            <h3 class="fw-bold h5">La vérité technique</h3>
-                            <p class="small mb-0" style="color:rgba(255,255,255,.6);">Comprenez vraiment ce que vous achetez, au-delà des promesses sur la boîte.</p>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
-                            <i class="bi bi-check-circle-fill text-primary fs-2 mb-3 d-block" aria-hidden="true"></i>
-                            <h3 class="fw-bold h5">Ça marche avec mon setup ?</h3>
-                            <p class="small mb-0" style="color:rgba(255,255,255,.6);">DAFA vérifie que vos appareils fonctionnent ensemble avant que vous achetiez.</p>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
-                            <i class="bi bi-tag-fill text-primary fs-2 mb-3 d-block" aria-hidden="true"></i>
-                            <h3 class="fw-bold h5">Le juste prix</h3>
-                            <p class="small mb-0" style="color:rgba(255,255,255,.6);">Pas de taxe marketing cachée. DAFA révèle la valeur réelle de ce que vous achetez.</p>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
-                            <i class="bi bi-receipt text-primary fs-2 mb-3 d-block" aria-hidden="true"></i>
-                            <h3 class="fw-bold h5">La vraie facture</h3>
-                            <p class="small mb-0" style="color:rgba(255,255,255,.6);">Prix produit + tout ce qu'il faut pour que ça marche. Avant l'achat, pas après.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="p-4 p-md-5 rounded-5" style="background:rgba(255,255,255,.04);border:1px solid rgba(0,242,255,.15);">
-                    <h3 class="h4 fw-bold mb-3" style="color:#00f2ff;">Les badges DAFA : décidez en un coup d'oeil</h3>
-                    <p class="mb-4" style="color:rgba(255,255,255,.65);">Chaque produit reçoit un badge de 1 à 8. Pas de pourcentage à interpréter, pas de jargon à comprendre. Le badge 1, ne repartez pas avec. Le badge 8, c'est parfait pour vous. Le badge a déjà fait le travail à votre place.</p>
-                    <div class="d-flex flex-column gap-3">
-                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background:rgba(255,255,255,.05);">
-                            <div class="d-flex gap-1 flex-shrink-0">
-                                <img src="images/1.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                                <img src="images/2.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                                <img src="images/3.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                            </div>
-                            <span class="small" style="color:rgba(255,255,255,.65);">Badge 1 à 3 : n'achetez pas, ça ne marchera pas avec ce que vous avez.</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background:rgba(255,255,255,.05);">
-                            <div class="d-flex gap-1 flex-shrink-0">
-                                <img src="images/4.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                                <img src="images/5.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                                <img src="images/6.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                            </div>
-                            <span class="small" style="color:rgba(255,255,255,.65);">Jaune : ça fonctionne, mais pas à 100%. DAFA vous explique pourquoi.</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background:rgba(255,255,255,.05);">
-                            <div class="d-flex gap-1 flex-shrink-0">
-                                <img src="images/7.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                                <img src="images/8.PNG" alt="" style="width:32px;height:32px;object-fit:contain;" aria-hidden="true">
-                            </div>
-                            <span class="small" style="color:rgba(255,255,255,.65);">Badge 7 et 8 : parfait pour votre setup. Achetez les yeux fermés.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- AVANT / APRÈS DAFA — avec photo projecteur -->
-<section class="py-5" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#060609 0%,#08080d 100%);">
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <div class="text-center mb-5">
-            <span class="badge bg-primary rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest">La puissance de DAFA</span>
-            <h2 class="display-4 fw-bold tracking-tight mb-3">Sans DAFA. Avec DAFA.</h2>
-            <p class="fs-5 mx-auto" style="color:rgba(255,255,255,.55);max-width:600px;">Le même projecteur. Ce que vous voyez sans DAFA. Ce que DAFA vous dit en quelques secondes.</p>
-        </div>
-        <div class="row g-4 align-items-stretch">
-            <!-- SANS DAFA -->
-            <div class="col-lg-6">
-                <div class="h-100 rounded-5 overflow-hidden d-flex flex-column" style="border:2px solid rgba(255,59,48,.35);">
-                    <div class="px-4 py-3" style="background:rgba(255,59,48,.12);border-bottom:1px solid rgba(255,59,48,.2);">
-                        <span class="small fw-bold text-uppercase tracking-widest" style="color:rgba(255,59,48,.9);">
-                            <i class="bi bi-x-circle-fill me-1" aria-hidden="true"></i>Sans DAFA
-                        </span>
-                    </div>
-                    <div class="flex-grow-1 d-flex flex-column" style="background:rgba(0,0,0,.2);">
-                        <!-- Image avec annotations -->
-                        <div style="position:relative;background:#0a0a0f;">
-                            <img src="images/projecteur.JPG" alt="Fiche produit d'un projecteur avec specs contradictoires" style="width:100%;height:auto;max-height:340px;object-fit:contain;display:block;">
-                            <div style="position:absolute;top:10px;left:10px;background:rgba(255,59,48,.9);border-radius:8px;padding:.2rem .55rem;font-size:.72rem;font-weight:700;color:#fff;">
-                                ⚠️ "4K" dans le titre
-                            </div>
-                            <div style="position:absolute;bottom:0;left:0;right:0;padding:.75rem 1rem;background:linear-gradient(to top,rgba(0,0,0,.88) 60%,transparent);">
-                                <span style="color:#ff453a;font-size:.8rem;font-weight:600;">Mais dans les specs : résolution native 1080p</span>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <p class="small mb-3" style="color:rgba(255,255,255,.55);">Ce que vous voyez : "Projecteur 4K Ultra HD 8500 lumens HDR10 WiFi Bluetooth". Ce que ça veut dire concrètement : mystère. Compatible avec votre PS5 ? La fiche ne le dit pas.</p>
-                            <div class="d-flex align-items-center gap-2 p-3 rounded-4" style="background:rgba(255,59,48,.12);border:1px solid rgba(255,59,48,.25);">
-                                <i class="bi bi-question-circle-fill flex-shrink-0" style="color:rgba(255,59,48,.9);" aria-hidden="true"></i>
-                                <span class="small fw-semibold" style="color:rgba(255,59,48,.9);">Est-ce que ça marche avec mon setup ? Impossible à savoir.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- AVEC DAFA -->
-            <div class="col-lg-6">
-                <div class="h-100 rounded-5 overflow-hidden d-flex flex-column" style="border:2px solid rgba(0,113,227,.45);box-shadow:0 0 48px rgba(0,113,227,.15);">
-                    <div class="px-4 py-3" style="background:rgba(0,113,227,.15);border-bottom:1px solid rgba(0,113,227,.25);">
-                        <span class="small fw-bold text-primary text-uppercase tracking-widest">
-                            <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Avec DAFA
-                        </span>
-                    </div>
-                    <div class="p-4 flex-grow-1 d-flex flex-column">
-                        <p class="small text-muted mb-3">Analysé avec votre setup : PS5 + écran 4K</p>
-                        <div class="text-center py-4 px-3 rounded-4 mb-4" style="background:rgba(255,255,255,0.05);">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:72px;height:72px;background:linear-gradient(135deg,#ff9f0a,#e67700);">
-                                <span class="display-6 fw-bold text-white">5</span>
-                            </div>
-                            <p class="fw-bold mb-1">Fonctionne, mais pas au plein potentiel</p>
-                            <p class="small mb-0" style="color:rgba(255,255,255,.55);">Ce projecteur est natif 1080p, pas 4K. Il affiche bien votre PS5 mais plafonne à 1080p même si votre console peut faire mieux.</p>
-                        </div>
-                        <div class="d-flex flex-column gap-2 mb-3">
-                            <div class="d-flex align-items-center gap-2 p-2 rounded-3" style="background:rgba(255,59,48,.15);">
-                                <i class="bi bi-x-circle-fill text-danger flex-shrink-0" style="font-size:.8rem;" aria-hidden="true"></i>
-                                <span class="small">4K annoncé dans le titre, 1080p natif dans les specs</span>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 p-2 rounded-3" style="background:rgba(255,159,10,.15);">
-                                <i class="bi bi-exclamation-triangle-fill text-warning flex-shrink-0" style="font-size:.8rem;" aria-hidden="true"></i>
-                                <span class="small">Câble HDMI requis non inclus dans la boîte</span>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 p-2 rounded-3" style="background:rgba(52,199,89,.12);">
-                                <i class="bi bi-check-circle-fill text-success flex-shrink-0" style="font-size:.8rem;" aria-hidden="true"></i>
-                                <span class="small">Compatible PS5 en 1080p : fonctionne</span>
-                            </div>
-                        </div>
-                        <div class="p-3 rounded-4 mt-auto" style="background:rgba(255,255,255,0.06);">
-                            <p class="small fw-bold text-uppercase tracking-widest mb-2" style="opacity:.72;">Ce que ça vous coûte vraiment</p>
-                            <div class="d-flex justify-content-between align-items-center small mb-1"><span style="opacity:.7;">Projecteur</span><strong class="flex-shrink-0 ms-2">205,99 €</strong></div>
-                            <div class="d-flex justify-content-between align-items-center small mb-2 text-warning"><span class="me-2">+ Câble HDMI manquant</span><strong class="flex-shrink-0">+ 25 €</strong></div>
-                            <div class="d-flex justify-content-between align-items-center small fw-bold pt-2" style="border-top:1px solid rgba(255,255,255,0.1);"><span>Coût réel total</span><span class="text-primary flex-shrink-0 ms-2">230,99 €</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PHASE 5 : PROTOTYPE -->
-<section class="py-5" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#08080e 0%,#0b0b14 100%);">
-    <div aria-hidden="true" style="position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(123,97,255,.04) 0%,transparent 70%);top:10%;left:-10%;pointer-events:none;"></div>
-    <div class="container py-5 reveal" style="position:relative;z-index:1;">
-        <span class="badge bg-primary rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest">Phase 5 · Prototype</span>
-        <h2 class="display-5 fw-bold mb-4">Prototype V3 : état actuel.</h2>
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-7">
-                <p class="fs-5 mb-4" style="color:rgba(255,255,255,.6);">
-                    Le prototype est fonctionnel et navigable. Il couvre les flux principaux.
-                    <br>Il représente l'état du projet à 8 mois de développement.
-                </p>
-                <div class="d-flex flex-column gap-3">
-                    <div class="d-flex gap-3 align-items-center p-3 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
-                        <i class="bi bi-check-circle-fill text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span><strong>Flux d'accueil</strong><span style="color:rgba(255,255,255,.6);"> : ajout de votre setup, navigation initiale</span></span>
-                    </div>
-                    <div class="d-flex gap-3 align-items-center p-3 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
-                        <i class="bi bi-check-circle-fill text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span><strong>Scanner produit</strong><span style="color:rgba(255,255,255,.6);"> : interface de scan + résultat avec badge</span></span>
-                    </div>
-                    <div class="d-flex gap-3 align-items-center p-3 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
-                        <i class="bi bi-check-circle-fill text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span><strong>Fiche produit</strong><span style="color:rgba(255,255,255,.6);"> : lecture simplifiée des specs, badge 1 à 8</span></span>
-                    </div>
-                    <div class="d-flex gap-3 align-items-center p-3 rounded-4" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
-                        <i class="bi bi-check-circle-fill text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span><strong>Simulateur d'écosystème</strong><span style="color:rgba(255,255,255,.6);"> : ajout virtuel d'un produit + alerte de conflit</span></span>
-                    </div>
-                    <div class="d-flex gap-3 align-items-center p-3 rounded-4" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);">
-                        <i class="bi bi-circle fs-5 flex-shrink-0" style="color:rgba(255,255,255,.3);" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.5);"><strong style="color:rgba(255,255,255,.6);">Récapitulatif coût total</strong> : en cours de finalisation</span>
-                    </div>
-                    <div class="d-flex gap-3 align-items-center p-3 rounded-4" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);">
-                        <i class="bi bi-circle fs-5 flex-shrink-0" style="color:rgba(255,255,255,.3);" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.5);"><strong style="color:rgba(255,255,255,.6);">Module IA personnalisé</strong> : planifié, non prototypé</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-5 d-flex align-items-center justify-content-center">
-                <div class="p-4 p-md-5 rounded-5 text-center w-100" style="background:rgba(0,242,255,.04);border:1px solid rgba(0,242,255,.12);">
-                    <div class="display-1 fw-bold mb-3 text-gradient" style="font-size:4.5rem;letter-spacing:-.05em;">DAFA</div>
-                    <p class="small text-muted mb-4">Prototype V3 · En cours</p>
-                    <div style="width:60%;height:2px;background:linear-gradient(90deg,transparent,#00f2ff,transparent);margin:.75rem auto 1.25rem;"></div>
-                    <p class="small mb-0" style="color:rgba(255,255,255,.45);line-height:1.6;">Un projet solo, conçu de A à Z pour résoudre un vrai problème que j'ai moi-même vécu.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ÉCRAN 1 : MON COFFRE-FORT -->
-<section class="py-5" style="position:relative;overflow:hidden;background:#070709;">
-    <div aria-hidden="true" style="position:absolute;width:600px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.04) 0%,transparent 70%);top:-10%;right:-5%;pointer-events:none;"></div>
-    <div class="container py-4 reveal" style="position:relative;z-index:1;">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-5 text-center order-lg-1 order-2">
-                <div class="mx-auto position-relative" style="max-width:220px;">
-                    <div class="phone-glow"></div>
-                    <div style="background:#0c0c10;border-radius:32px;padding:14px;border:2px solid rgba(255,255,255,.11);box-shadow:0 24px 64px rgba(0,0,0,.70);">
-                        <img src="images/DAFA3.webp" alt="Ecran Mon Coffre-fort DAFA" class="img-fluid rounded-4" width="220" loading="lazy">
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-7 order-lg-2 order-1">
-                <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest d-inline-block" style="background:rgba(0,242,255,.1);color:#00f2ff;">Écran 1 de 4</span>
-                <h2 class="display-5 fw-bold mb-4">Toutes vos garanties au même endroit.</h2>
-                <p class="fs-5 mb-4" style="color:rgba(255,255,255,.65);">
-                    Vous achetez un produit. DAFA enregistre la garantie automatiquement. Quand elle approche de la fin, vous recevez une alerte. Plus jamais de garantie expirée que vous n'avez pas vue venir, plus jamais de facture introuvable quand vous en avez besoin.
-                </p>
-                <div class="d-flex flex-column gap-2">
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-shield-check text-primary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Garanties enregistrées et classées par appareil</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-bell text-primary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Alerte avant expiration, vous n'avez rien à surveiller</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-folder2-open text-primary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Factures stockées, accessibles en un tap</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ÉCRAN 2 : CHECK-UP PRODUIT -->
-<section class="py-5" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#08080e 0%,#0b0b14 100%);">
-    <div aria-hidden="true" style="position:absolute;width:600px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(123,97,255,.04) 0%,transparent 70%);bottom:-10%;left:-5%;pointer-events:none;"></div>
-    <div class="container py-4 reveal" style="position:relative;z-index:1;">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-7">
-                <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest d-inline-block" style="background:rgba(123,97,255,.1);color:#a78bfa;">Écran 2 de 4</span>
-                <h2 class="display-5 fw-bold mb-4">Le verdict en un badge.</h2>
-                <p class="fs-5 mb-4" style="color:rgba(255,255,255,.65);">
-                    Vous scannez un produit. DAFA analyse votre setup complet et génère un badge de 1 à 8. Vous savez en 10 secondes ce qu'il aurait fallu 2 heures de recherche pour comprendre. Badge 1 : n'achetez pas. Badge 8 : parfait pour vous.
-                </p>
-                <div class="d-flex flex-column gap-2">
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-upc-scan text-primary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Scan du code-barres ou recherche manuelle</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <img src="images/5.PNG" alt="" style="height:22px;width:auto;" class="flex-shrink-0" aria-hidden="true">
-                        <span style="color:rgba(255,255,255,.7);">Badge généré automatiquement selon votre setup</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-exclamation-triangle text-warning fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Alertes ciblées sur les points de conflit détectés</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-5 text-center">
-                <div class="mx-auto position-relative" style="max-width:220px;">
-                    <div class="phone-glow"></div>
-                    <div style="background:#0c0c10;border-radius:32px;padding:14px;border:2px solid rgba(255,255,255,.11);box-shadow:0 24px 64px rgba(0,0,0,.70);">
-                        <img src="images/DAFA4.webp" alt="Ecran Check-up produit DAFA" class="img-fluid rounded-4" width="220" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ÉCRAN 3 : PROFIL & GRADES -->
-<section class="py-5" style="position:relative;overflow:hidden;background:#070709;">
-    <div aria-hidden="true" style="position:absolute;width:600px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.04) 0%,transparent 70%);top:-10%;right:-5%;pointer-events:none;"></div>
-    <div class="container py-4 reveal" style="position:relative;z-index:1;">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-5 text-center order-lg-1 order-2">
-                <div class="mx-auto position-relative" style="max-width:220px;">
-                    <div class="phone-glow"></div>
-                    <div style="background:#0c0c10;border-radius:32px;padding:14px;border:2px solid rgba(255,255,255,.11);box-shadow:0 24px 64px rgba(0,0,0,.70);">
-                        <img src="images/DAFA1.webp" alt="Ecran Profil et grades DAFA" class="img-fluid rounded-4" width="220" loading="lazy">
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-7 order-lg-2 order-1">
-                <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest d-inline-block" style="background:rgba(52,199,89,.1);color:rgba(52,199,89,.9);">Écran 3 de 4</span>
-                <h2 class="display-5 fw-bold mb-4">Vous voyez combien vous avez évité de perdre.</h2>
-                <p class="fs-5 mb-4" style="color:rgba(255,255,255,.65);">
-                    DAFA calcule les économies que vous avez réalisées en évitant les mauvais achats. Un système de grades récompense vos décisions intelligentes. Plus vous utilisez DAFA, plus vous achetez malin.
-                </p>
-                <div class="d-flex flex-column gap-2">
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-graph-up text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Économies cumulées visibles en temps réel</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-trophy text-warning fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Système de grades : vous progressez à chaque achat malin</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-person-check text-primary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Votre historique de décisions, toujours sous la main</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ÉCRAN 4 : MARKETPLACE -->
-<section class="py-5" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#08080e 0%,#0b0b14 100%);">
-    <div aria-hidden="true" style="position:absolute;width:600px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(123,97,255,.04) 0%,transparent 70%);bottom:-10%;left:-5%;pointer-events:none;"></div>
-    <div class="container py-4 reveal" style="position:relative;z-index:1;">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-7">
-                <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase tracking-widest d-inline-block" style="background:rgba(255,159,10,.1);color:rgba(255,159,10,.9);">Écran 4 de 4</span>
-                <h2 class="display-5 fw-bold mb-4">Les accessoires qui manquent, certifiés compatibles.</h2>
-                <p class="fs-5 mb-4" style="color:rgba(255,255,255,.65);">
-                    DAFA détecte ce qu'il vous manque pour que votre setup fonctionne à 100%. Il vous propose directement les bons accessoires, au bon prix, certifiés compatibles avec ce que vous avez déjà. Aucune recherche à faire.
-                </p>
-                <div class="d-flex flex-column gap-2">
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-lightning-charge text-warning fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Accessoires détectés automatiquement selon votre besoin</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-patch-check text-primary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Chaque produit certifié compatible avec votre setup</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-tag text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
-                        <span style="color:rgba(255,255,255,.7);">Prix négociés, sans mauvaise surprise à l'achat</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-5 text-center">
-                <div class="mx-auto position-relative" style="max-width:220px;">
-                    <div class="phone-glow"></div>
-                    <div style="background:#0c0c10;border-radius:32px;padding:14px;border:2px solid rgba(255,255,255,.11);box-shadow:0 24px 64px rgba(0,0,0,.70);">
-                        <img src="images/DAFA2.webp" alt="Ecran Marketplace DAFA" class="img-fluid rounded-4" width="220" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- LISTE D'ATTENTE -->
-<section class="py-5" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#08080e 0%,#070709 100%);">
-    <div aria-hidden="true" style="position:absolute;width:800px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,242,255,.06) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;"></div>
-    <div class="container py-4 reveal" style="position:relative;z-index:1;">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 col-xl-6 text-center">
-
-                <div class="d-inline-flex align-items-center gap-2 mb-4 px-3 py-2 rounded-pill" style="background:rgba(0,242,255,.08);border:1px solid rgba(0,242,255,.2);">
-                    <span style="width:8px;height:8px;border-radius:50%;background:#00f2ff;display:inline-block;animation:pulse-dot 2s ease-in-out infinite;"></span>
-                    <span class="small fw-semibold" style="color:#00f2ff;letter-spacing:.05em;">Accès anticipé · Bêta en préparation</span>
-                </div>
-
-                <h2 class="display-5 fw-bold mb-3" style="letter-spacing:-.02em;">
-                    DAFA arrive.<br>
-                    <span class="text-gradient">Soyez les premiers à l'essayer.</span>
-                </h2>
-                <p class="fs-5 mb-5 mx-auto" style="color:rgba(255,255,255,.55);max-width:480px;">
-                    Vous voulez savoir quand DAFA est disponible ? Laissez votre e-mail. On vous prévient, c'est tout.
-                </p>
-
-                <!-- Formulaire -->
-                <form id="waitlist-form" novalidate>
-                    <input type="hidden" name="_subject" value="[DAFA] Accès anticipé — nouvelle inscription">
-                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center mb-3" style="max-width:500px;margin:0 auto;">
-                        <input type="email" name="email" required
-                               class="form-control form-control-lg rounded-pill"
-                               placeholder="votre@email.com"
-                               style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;flex:1;"
-                               aria-label="Votre adresse e-mail">
-                        <button type="submit" id="waitlist-btn" class="btn btn-primary fw-bold rounded-pill px-4 flex-shrink-0" style="white-space:nowrap;">
-                            Je veux être prévenu&nbsp;<i class="bi bi-arrow-right" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                    <div class="form-check d-inline-flex align-items-center gap-2 mb-3" style="text-align:left;">
-                        <input class="form-check-input flex-shrink-0" type="checkbox" id="waitlist-consent" name="consentement" value="oui" required style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);">
-                        <label class="form-check-label small" for="waitlist-consent" style="color:rgba(255,255,255,.45);">
-                            J'accepte de recevoir uniquement les mises à jour sur DAFA. Pas de spam, désabonnement en un clic.
-                        </label>
-                    </div>
-                    <p id="waitlist-error" class="small mb-0" style="color:rgba(255,59,48,.8);display:none;">Veuillez renseigner votre e-mail et cocher le consentement.</p>
-                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important;">
-                </form>
-
-                <!-- État succès -->
-                <div id="waitlist-success" style="display:none;">
-                    <div class="d-inline-flex align-items-center gap-3 py-4 px-5 rounded-4" style="background:rgba(52,199,89,.07);border:1px solid rgba(52,199,89,.22);">
-                        <i class="bi bi-check-circle-fill text-success fs-2 flex-shrink-0" aria-hidden="true"></i>
-                        <div class="text-start">
-                            <strong class="d-block mb-1">Vous êtes sur la liste.</strong>
-                            <span class="small" style="color:rgba(255,255,255,.55);">On vous prévient dès que DAFA est disponible.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="small mt-4 mb-0" style="color:rgba(255,255,255,.28);">
-                    <i class="bi bi-lock-fill me-1" aria-hidden="true"></i>Données protégées · Jamais revendues · Conformité RGPD
-                </p>
-
-            </div>
-        </div>
-    </div>
-</section>
+    </section>
 
 </main>
 
-<footer class="py-5 border-top mt-auto" style="background:#05050a;border-color:rgba(255,255,255,.1)!important;">
-    <div class="container">
-        <div class="row g-4 mb-4">
-            <div class="col-md-4">
-                <p class="fw-bold mb-1">ESSAM LIBERT</p>
-                <p class="small text-white-50 mb-3">UX Designer · Liège, Belgique</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Navigation</p>
-                <div class="d-flex flex-column gap-2">
-                    <a href="/" class="small text-white-50 text-decoration-none">Accueil</a>
-                    <a href="case-study.html" class="small text-white-50 text-decoration-none">Case Study</a>
-                    <a href="manifeste.html" class="small text-white-50 text-decoration-none">Manifeste</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Retrouvez-moi</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-                <a href="https://www.linkedin.com/in/essam-libert-b0673a38b" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn
-                </a>
-                <a href="https://www.figma.com/proto/SWCbHvDAKlID6yNduDaMsR/DAFA_App_Master_V3_Essam?node-id=145-176&scaling=scale-down&hide-ui=1" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-play-circle" aria-hidden="true"></i>Prototype DAFA
-                </a>
-            </div>
-        </div>
-        <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-top:1px solid rgba(255,255,255,.1);">
-            <p class="small text-white-50 mb-0">&copy; 2026 DAFA Project.</p>
-            <a href="legal.html" class="small text-white-50 text-decoration-none">Mentions Légales &amp; RGPD</a>
-        </div>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-copy">© 2026 Essam Libert</p>
+        <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/essam-libert-b0673a38b">LinkedIn</a></li>
+            <li><a href="mailto:info@essamlibert.com">info@essamlibert.com</a></li>
+            <li><a href="/legal">Mentions légales &amp; accessibilité</a></li>
+        </ul>
     </div>
 </footer>
-
-<!-- Sticky CTA -->
-<div id="sticky-cta" class="position-fixed d-flex flex-column gap-2 align-items-end" aria-label="Actions rapides" style="bottom:1.5rem;right:1.5rem;z-index:1000;opacity:0;transform:translateY(12px);transition:opacity 0.35s ease,transform 0.35s ease;pointer-events:none;">
-    <a href="mailto:info@essamlibert.com" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg d-flex align-items-center gap-2">
-        <i class="bi bi-envelope-fill" aria-hidden="true"></i>Me contacter
-    </a>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-<script src="js/animations.js" defer></script>
-
-<script>
-/* Scroll progress bar */
-(function(){
-    const bar=document.getElementById('scroll-progress');
-    if(!bar) return;
-    window.addEventListener('scroll',()=>{
-        const h=document.documentElement,b=document.body;
-        const st=h.scrollTop||b.scrollTop;
-        const sh=(h.scrollHeight||b.scrollHeight)-h.clientHeight;
-        bar.style.width=(sh>0?(st/sh*100).toFixed(1):0)+'%';
-    },{passive:true});
-})();
-
-/* Reveal on scroll */
-(function(){
-    const els=document.querySelectorAll('.reveal');
-    if(!els.length) return;
-    const io=new IntersectionObserver(entries=>{
-        entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
-    },{threshold:0.10});
-    els.forEach(el=>io.observe(el));
-})();
-
-/* Three.js canvas fade on scroll — relative to section position */
-(function(){
-    const sphere=document.getElementById('dafa-particle-section');
-    const threeCV=document.getElementById('dafa-canvas');
-    if(!sphere||!threeCV) return;
-    window.addEventListener('scroll',()=>{
-        const rect=sphere.getBoundingClientRect();
-        const h=sphere.offsetHeight||window.innerHeight*.6;
-        const progress=Math.max(0,-rect.top/h);
-        threeCV.style.opacity=String(Math.max(0,1-progress));
-    },{passive:true});
-})();
-</script>
-
-<!-- DAFA 3D Sphere Animation -->
-<script type="module">
-(async function () {
-  const canvas  = document.getElementById('dafa-canvas');
-  const section = document.getElementById('dafa-particle-section');
-  if (!canvas || !section) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  await new Promise(resolve => {
-    const obs = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) { obs.disconnect(); resolve(); }
-    }, { rootMargin: '250px' });
-    obs.observe(section);
-  });
-
-  const THREE = await import('three');
-  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
-
-  const veryMob = window.innerWidth < 400;
-  const mob = window.innerWidth < 600;
-  let EffectComposer, RenderPass, UnrealBloomPass;
-  if (!mob) {
-    [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }] = await Promise.all([
-      import('three/addons/postprocessing/EffectComposer.js'),
-      import('three/addons/postprocessing/RenderPass.js'),
-      import('three/addons/postprocessing/UnrealBloomPass.js'),
-    ]);
-  }
-  const W = window.innerWidth;
-  const H = Math.min(mob ? Math.round(W * 1.05) : Math.round(W * 0.62), mob ? 560 : 520);
-
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mob, alpha: true });
-  renderer.setSize(W, H);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mob ? 1.5 : 2));
-  renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
-
-  const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 100);
-  camera.position.z = 7;
-
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping   = true;
-  controls.dampingFactor   = 0.05;
-  controls.autoRotate      = true;
-  controls.autoRotateSpeed = 0.4;
-  controls.enablePan       = false;
-  controls.minDistance     = 4;
-  controls.maxDistance     = 14;
-
-  /* Only intercept wheel/scroll when cursor is over the sphere ball, not the sides */
-  canvas.addEventListener('wheel', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const dx = (e.clientX - rect.left) - rect.width / 2;
-    const dy = (e.clientY - rect.top)  - rect.height / 2;
-    const radius = Math.min(rect.width, rect.height) * 0.44;
-    if (Math.sqrt(dx*dx + dy*dy) > radius) {
-      e.stopImmediatePropagation();
-    }
-  }, { capture: true, passive: false });
-
-  const _p = new Uint8Array(512);
-  { const a=Array.from({length:256},(_,i)=>i); for(let i=255;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} for(let i=0;i<512;i++) _p[i]=a[i&255]; }
-  const _fd=t=>t*t*t*(t*(t*6-15)+10), _lp=(a,b,t)=>a+t*(b-a);
-  const _gr=(h,x,y,z)=>{const u=h<8?x:y,v=h<4?y:(h===12||h===14)?x:z;return((h&1)?-u:u)+((h&2)?-v:v);};
-  function noise3(x,y,z){
-    const X=Math.floor(x)&255,Y=Math.floor(y)&255,Z=Math.floor(z)&255;
-    x-=Math.floor(x);y-=Math.floor(y);z-=Math.floor(z);
-    const u=_fd(x),v=_fd(y),w=_fd(z);
-    const A=_p[X]+Y,AA=_p[A]+Z,AB=_p[A+1]+Z,B=_p[X+1]+Y,BA=_p[B]+Z,BB=_p[B+1]+Z;
-    return _lp(w,_lp(v,_lp(u,_gr(_p[AA],x,y,z),_gr(_p[BA],x-1,y,z)),_lp(u,_gr(_p[AB],x,y-1,z),_gr(_p[BB],x-1,y-1,z))),_lp(v,_lp(u,_gr(_p[AA+1],x,y,z-1),_gr(_p[BA+1],x-1,y,z-1)),_lp(u,_gr(_p[AB+1],x,y-1,z-1),_gr(_p[BB+1],x-1,y-1,z-1))));
-  }
-
-  const R=2.2, N_REG=veryMob?600:mob?1800:6000, N_SPEC=veryMob?220:mob?280:1400, N_TOT=N_REG+N_SPEC;
-  const PHI_G=Math.PI*(3-Math.sqrt(5)), T_OFF=Math.PI*1.618;
-  const positions=new Float32Array(N_TOT*3), basePos=new Float32Array(N_TOT*3);
-  const colors=new Float32Array(N_TOT*3), specTarget=new Float32Array(N_SPEC*3);
-
-  for(let i=0;i<N_REG;i++){
-    const y=1-(i/(N_REG-1))*2,r=Math.sqrt(1-y*y),th=PHI_G*i;
-    const bx=Math.cos(th)*r*R,by=y*R,bz=Math.sin(th)*r*R;
-    basePos[i*3]=positions[i*3]=bx;basePos[i*3+1]=positions[i*3+1]=by;basePos[i*3+2]=positions[i*3+2]=bz;
-    colors[i*3]=0;colors[i*3+1]=0.95;colors[i*3+2]=1;
-  }
-  for(let i=0;i<N_SPEC;i++){
-    const ii=N_REG+i;
-    const y=1-(i/(N_SPEC-1))*2,r=Math.sqrt(1-y*y),th=PHI_G*i+T_OFF;
-    const bx=Math.cos(th)*r*R,by=y*R,bz=Math.sin(th)*r*R;
-    basePos[ii*3]=positions[ii*3]=bx;basePos[ii*3+1]=positions[ii*3+1]=by;basePos[ii*3+2]=positions[ii*3+2]=bz;
-    colors[ii*3]=1;colors[ii*3+1]=1;colors[ii*3+2]=1;
-  }
-  (function(){
-    const tw=360,th=120,off=document.createElement('canvas');
-    off.width=tw;off.height=th;
-    const oc=off.getContext('2d');
-    oc.fillStyle='#fff';oc.font='bold 88px Arial,sans-serif';
-    oc.textAlign='center';oc.textBaseline='middle';
-    oc.fillText('DAFA',tw/2,th/2);
-    const d=oc.getImageData(0,0,tw,th).data;
-    const pts=[];const step=mob?6:5;
-    for(let y=0;y<th;y+=step)for(let x=0;x<tw;x+=step)
-      if(d[(y*tw+x)*4+3]>60)pts.push([(x/tw-0.5)*4.0,(0.5-y/th)*1.5,0]);
-    if(!pts.length)return;
-    for(let i=0;i<N_SPEC;i++){
-      const t=pts[i%pts.length];
-      specTarget[i*3]=t[0]+(Math.random()-0.5)*0.14;
-      specTarget[i*3+1]=t[1]+(Math.random()-0.5)*0.11;
-      specTarget[i*3+2]=(Math.random()-0.5)*0.44;
-    }
-  })();
-
-  const geom=new THREE.BufferGeometry();
-  const posAttr=new THREE.BufferAttribute(positions,3);
-  posAttr.setUsage(THREE.DynamicDrawUsage);
-  geom.setAttribute('position',posAttr);
-  geom.setAttribute('color',new THREE.BufferAttribute(colors,3));
-  scene.add(new THREE.Points(geom,new THREE.PointsMaterial({
-    size:veryMob?0.062:mob?0.050:0.040,vertexColors:true,
-    sizeAttenuation:true,transparent:true,opacity:0.92,depthWrite:false,
-  })));
-
-  const BKT=0.5,bk=(x,y,z)=>`${Math.round(x/BKT)},${Math.round(y/BKT)},${Math.round(z/BKT)}`;
-  const bkts=new Map();
-  for(let i=0;i<N_REG;i++){const k=bk(basePos[i*3],basePos[i*3+1],basePos[i*3+2]);if(!bkts.has(k))bkts.set(k,[]);bkts.get(k).push(i);}
-  const lIdx=[],MD2=0.16*0.16;
-  for(let i=0;i<N_REG;i++){
-    const bx=Math.round(basePos[i*3]/BKT),by=Math.round(basePos[i*3+1]/BKT),bz=Math.round(basePos[i*3+2]/BKT);
-    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++){
-      const bkt=bkts.get(`${bx+dx},${by+dy},${bz+dz}`);if(!bkt)continue;
-      for(const j of bkt){if(j<=i)continue;
-        const a=basePos[i*3]-basePos[j*3],b=basePos[i*3+1]-basePos[j*3+1],c=basePos[i*3+2]-basePos[j*3+2];
-        if(a*a+b*b+c*c<MD2)lIdx.push(i,j);
-      }
-    }
-  }
-  const nL=lIdx.length/2,lv=new Float32Array(nL*6);
-  for(let p=0;p<nL;p++){
-    const i=lIdx[p*2],j=lIdx[p*2+1];
-    lv[p*6]=basePos[i*3];lv[p*6+1]=basePos[i*3+1];lv[p*6+2]=basePos[i*3+2];
-    lv[p*6+3]=basePos[j*3];lv[p*6+4]=basePos[j*3+1];lv[p*6+5]=basePos[j*3+2];
-  }
-  const lGeom=new THREE.BufferGeometry();
-  lGeom.setAttribute('position',new THREE.BufferAttribute(lv,3));
-  scene.add(new THREE.LineSegments(lGeom,new THREE.LineBasicMaterial({color:0x00c8ee,transparent:true,opacity:0.07})));
-
-  let composer=null;
-  if(!mob){
-    composer=new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene,camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),1.6,0.4,0.08));
-  }
-
-  const T_CYC=14.4,T_SPH=6.0,T_IN=2.2,T_HLD=4.0,T_RET=2.2;
-  const eio=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  function getLerpT(e){
-    const p=e%T_CYC;
-    if(p<T_SPH) return 0;
-    if(p<T_SPH+T_IN) return eio((p-T_SPH)/T_IN);
-    if(p<T_SPH+T_IN+T_HLD) return 1;
-    if(p<T_SPH+T_IN+T_HLD+T_RET) return 1-eio((p-T_SPH-T_IN-T_HLD)/T_RET);
-    return 0;
-  }
-
-  const WORDS=['DIAGNOSTIC','AUTOMATIQUE','FIABILITE','ACHATS','DONNEES','ANALYSE','DETECTION','OPTIMISATION','QUALITE','FLUX','ERREURS','RAPPORT'];
-  const wPos3D=WORDS.map((_,i)=>{
-    const phi=Math.acos(1-2*(i+0.5)/WORDS.length),theta=Math.PI*(1+Math.sqrt(5))*i;
-    return new THREE.Vector3(Math.sin(phi)*Math.cos(theta)*3.6,Math.cos(phi)*3.6,Math.sin(phi)*Math.sin(theta)*3.6);
-  });
-  const wDivs=WORDS.map(w=>{
-    const d=document.createElement('div');
-    d.textContent=w;
-    d.style.cssText='position:absolute;color:#00f2ff;font:700 11px "Courier New",monospace;pointer-events:none;opacity:0;transition:opacity 0.4s;text-shadow:0 0 10px #00f2ff99;white-space:nowrap;transform:translate(-50%,-50%);';
-    section.appendChild(d);return d;
-  });
-  let wOn=false,ptrMoved=false;
-  canvas.addEventListener('pointerdown',()=>{ptrMoved=false;});
-  canvas.addEventListener('pointermove',()=>{ptrMoved=true;});
-  canvas.addEventListener('pointerup',()=>{
-    if(!ptrMoved){
-      wOn=!wOn;
-      const hint=document.getElementById('dafa-hint');
-      if(hint)hint.style.opacity=wOn?'0':'1';
-      wDivs.forEach(d=>d.style.opacity=wOn?'1':'0');
-    }
-  });
-
-  const m2D=new THREE.Vector2(-99,-99),_ray=new THREE.Raycaster();
-  const _pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),_mw=new THREE.Vector3();
-  canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();m2D.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);});
-  canvas.addEventListener('mouseleave',()=>m2D.set(-99,-99));
-
-  const clock=new THREE.Clock();
-  function animate(){
-    requestAnimationFrame(animate);
-    const t=clock.getElapsedTime();
-    controls.update();
-    _ray.setFromCamera(m2D,camera);
-    _ray.ray.intersectPlane(_pl,_mw);
-    const lT=getLerpT(t),nT=t*0.13,nAtt=Math.max(0,1-lT*5);
-    for(let i=0;i<N_REG;i++){
-      const bx=basePos[i*3],by=basePos[i*3+1],bz=basePos[i*3+2];
-      const n=noise3(bx*0.5+nT,by*0.5+nT,bz*0.5)*0.09;
-      let x=bx*(1+n),y=by*(1+n),z=bz*(1+n);
-      const dx=x-_mw.x,dy=y-_mw.y,dz=z-_mw.z,d2=dx*dx+dy*dy+dz*dz;
-      if(d2<0.7225&&d2>0.001){const d=Math.sqrt(d2),f=0.13*(1-d/0.85)/d;x+=dx*f;y+=dy*f;z+=dz*f;}
-      positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;
-    }
-    for(let i=0;i<N_SPEC;i++){
-      const ii=N_REG+i;
-      const bx=basePos[ii*3],by=basePos[ii*3+1],bz=basePos[ii*3+2];
-      const n=noise3(bx*0.5+nT,by*0.5,bz*0.5)*0.09*nAtt;
-      const sx=bx*(1+n),sy=by*(1+n),sz=bz*(1+n);
-      positions[ii*3]=sx+(specTarget[i*3]-sx)*lT;
-      positions[ii*3+1]=sy+(specTarget[i*3+1]-sy)*lT;
-      positions[ii*3+2]=sz+(specTarget[i*3+2]-sz)*lT;
-    }
-    posAttr.needsUpdate=true;
-    if(wOn){
-      const rect=canvas.getBoundingClientRect();
-      wDivs.forEach((_,i)=>{
-        const v=wPos3D[i].clone().project(camera);
-        if(v.z>1){wDivs[i].style.opacity='0';return;}
-        wDivs[i].style.left=((v.x*0.5+0.5)*rect.width)+'px';
-        wDivs[i].style.top=((-v.y*0.5+0.5)*rect.height)+'px';
-      });
-    }
-    if(composer)composer.render();
-    else renderer.render(scene,camera);
-  }
-  animate();
-})();
-</script>
-
-<script>
-/* Waitlist AJAX submit */
-(function(){
-    const form    = document.getElementById('waitlist-form');
-    const success = document.getElementById('waitlist-success');
-    const errMsg  = document.getElementById('waitlist-error');
-    const btn     = document.getElementById('waitlist-btn');
-    if(!form) return;
-
-    form.addEventListener('submit', async(e) => {
-        e.preventDefault();
-        errMsg.style.display = 'none';
-
-        const email   = form.querySelector('[name=email]');
-        const consent = form.querySelector('#waitlist-consent');
-        if(!email.value || !consent.checked){
-            errMsg.style.display = 'block';
-            return;
-        }
-
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Envoi…';
-
-        try {
-            const res = await fetch('https://formspree.io/f/mlgodddl', {
-                method:'POST',
-                body: new FormData(form),
-                headers:{ 'Accept':'application/json' }
-            });
-            if(res.ok){
-                form.style.display = 'none';
-                success.style.display = 'block';
-                success.scrollIntoView({behavior:'smooth', block:'center'});
-            } else {
-                throw new Error('server');
-            }
-        } catch {
-            btn.disabled = false;
-            btn.innerHTML = 'Je veux être prévenu&nbsp;<i class="bi bi-arrow-right" aria-hidden="true"></i>';
-            errMsg.textContent = 'Une erreur est survenue. Réessayez ou écrivez à info@essamlibert.com';
-            errMsg.style.display = 'block';
-        }
-    });
-})();
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "DAFA — Étude de Cas UX",
-  "description": "Étude de cas UX complète : conception d'une application mobile anti-marketing pour des achats tech éclairés. Recherche utilisateur, idéation, prototypage Figma V3.",
-  "url": "https://essamlibert.com/case-study.html",
-  "image": "https://essamlibert.com/images/DAFA.webp",
-  "author": {
-    "@type": "Person",
-    "name": "Essam Libert",
-    "url": "https://essamlibert.com",
-    "jobTitle": "UX/UI Designer"
-  },
-  "dateCreated": "2025-09-01",
-  "dateModified": "2026-05-16",
-  "inLanguage": "fr-BE",
-  "keywords": "UX design, UI design, case study, Figma, application mobile, alternance, Liège, Belgique",
-  "creator": {
-    "@type": "Person",
-    "name": "Essam Libert"
-  }
-}
-</script>
-
 </body>
 </html>
