@@ -234,15 +234,6 @@ blockquote{margin:0;}
 .decision .is-choice{border-left-color:var(--cyan);}
 .decision .is-dropped{border-left-color:var(--text-muted);}
 
-/* Emplacement de capture à fournir (visible uniquement tant qu'Essam n'a pas livré l'image) */
-.shot-placeholder{
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    aspect-ratio:9/19;max-width:260px;width:100%;padding:1rem;
-    border:2px dashed rgba(255,214,10,.7);border-radius:28px;background:rgba(255,214,10,.05);
-    color:#ffd60a;font-size:.9rem;font-weight:600;
-}
-.shot-placeholder.wide{aspect-ratio:16/9;max-width:none;}
-
 /* Règles d'accessibilité */
 .rules{list-style:none;padding:0;margin:0;display:grid;gap:1rem;counter-reset:rule;}
 @media (min-width:720px){.rules{grid-template-columns:repeat(2,1fr);}}
@@ -258,14 +249,6 @@ blockquote{margin:0;}
 .timeline li{position:relative;margin:0 0 1.5rem;padding-left:1.5rem;}
 .timeline li::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--cyan);}
 .timeline time,.timeline .when{display:block;font-weight:700;color:#fff;}
-
-/* ---------- Marqueur « à confirmer » (à retirer avant mise en ligne) ---------- */
-.todo{
-    display:inline;padding:.05rem .4rem;border-radius:6px;
-    background:rgba(255,214,10,.12);border:1px dashed #ffd60a;color:#ffd60a;
-    font-style:normal;font-weight:600;font-size:.92em;
-}
-div.todo,p.todo{display:block;padding:.75rem 1rem;margin:0 0 1rem;}
 
 /* ---------- Pages de texte (À propos, Mentions légales) ---------- */
 .page-hero{padding:clamp(2rem,6vw,4rem) 0 1rem;}
@@ -304,16 +287,10 @@ div.todo,p.todo{display:block;padding:.75rem 1rem;margin:0 0 1rem;}
 /* ---------- Mode contraste forcé (Windows) ---------- */
 @media (forced-colors:active){
     .text-gradient{-webkit-text-fill-color:currentColor;background:none;}
-    .btn,.card,.proofs li,.availability,.shot-placeholder,.todo{border:1px solid CanvasText;}
+    .btn,.card,.proofs li,.availability{border:1px solid CanvasText;}
 }
 
-/* ---------- Impression ---------- */
-@media print{
-    body{background:#fff;color:#000;}
-    .site-nav,.skip-link{display:none;}
-    .text-gradient{-webkit-text-fill-color:#000;color:#000;background:none;}
-    a{color:#000;}
-}
+
 
 /* ---------- Utilitaires de mise en page ---------- */
 .list-reset{list-style:none;padding:0;margin:0;}
@@ -333,3 +310,49 @@ main:focus{outline:none;}
 .example-figure{display:grid;gap:1.5rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,3vw,2rem);}
 @media (min-width:720px){.example-figure{grid-template-columns:minmax(0,260px) minmax(0,1fr);}}
 .example-figure figcaption{display:grid;gap:.5rem;font-size:1.05rem;}
+
+/* Étapes sans capture */
+.step.step-text{grid-template-columns:1fr;}
+.step-label{margin:0 0 .5rem;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);}
+/* Ce que j'ai appris */
+.learned{padding-left:1.4rem;}
+.learned li{color:var(--text-soft);margin-bottom:1rem;}
+.learned li::marker{color:var(--cyan);font-weight:800;}
+
+/* ---------- CV ---------- */
+.cv-download{margin:0 0 1.5rem;}
+.cv{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,4vw,2.5rem);}
+.cv h1{font-size:clamp(2rem,5vw,2.75rem);margin-bottom:.25rem;}
+.cv-title{font-size:1.2rem;font-weight:700;color:var(--cyan);margin-bottom:.75rem;}
+.cv-contact{color:var(--text-soft);font-size:.98rem;}
+.cv-pitch{color:#fff;font-size:1.05rem;}
+.cv h2{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:2rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);}
+.cv h3{font-size:1.1rem;margin-bottom:.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;}
+.cv-when{font-size:.95rem;font-weight:600;color:var(--text-soft);}
+.cv-sub{color:var(--text-soft);}
+.cv li,.cv-tools{color:var(--text-soft);}
+
+/* ---------- Impression (et PDF du CV) ---------- */
+@media print{
+    @page{size:A4;margin:12mm 14mm;}
+    html,body{background:#fff!important;color:#111!important;font-size:9.6pt;line-height:1.38;}
+    .skip-link,.site-header,.site-footer,.no-print{display:none!important;}
+    .section{padding:0!important;}
+    .container,.container-narrow{max-width:none!important;width:auto;padding:0;}
+    :root{color-scheme:light;}
+    .text-gradient{-webkit-text-fill-color:#111;color:#111;background:none;}
+    a{color:#0b4f9c;text-decoration:none;}
+    strong{color:#111;}
+    .cv{background:none;border:0;padding:0;border-radius:0;}
+    .cv h1{font-size:22pt;color:#111;margin:0 0 1mm;}
+    .cv-title{font-size:12pt;color:#0b4f9c;margin:0 0 2mm;}
+    .cv-contact,.cv-sub,.cv li,.cv-tools,.cv-when{color:#333;}
+    .cv-contact{font-size:9.2pt;margin:0 0 2mm;}
+    .cv-pitch{color:#111;font-size:10pt;margin:0;}
+    .cv h2{color:#0b4f9c;border-bottom:1px solid #9bb3cf;font-size:9pt;margin:5mm 0 2mm;padding-bottom:1mm;}
+    .cv h3{font-size:10.5pt;color:#111;margin:0 0 1mm;}
+    .cv ul{margin:0 0 1.5mm;padding-left:4.5mm;}
+    .cv li{margin:0 0 .8mm;}
+    .cv p{margin-bottom:1.5mm;}
+    .cv section{break-inside:avoid;}
+}
