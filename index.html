@@ -1,254 +1,175 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="dark">
+<html lang="fr">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MCZVBHXH2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3MCZVBHXH2');
-    </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="W4olpr1DWLgIyNxRhppD37EovzWgMPHk9Vs7uoFKLzc"/>
-    <title>Essam Libert | UX Designer Alternance Liège — Portfolio DAFA</title>
-    <meta name="description" content="Essam Libert, UX Designer en alternance à Liège. Ancien agent X-Ray devenu Product Designer. IA certifiée Google 200h, expertise front-end. Portfolio DAFA.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Essam Libert — UX/UI Designer junior, accessibilité numérique | Liège</title>
+    <meta name="description" content="UX/UI designer junior spécialisé en accessibilité (WCAG 2.2 AA), basé à Liège. Étude de cas : DAFA, une application complète, accessible et bilingue.">
+    <meta name="google-site-verification" content="W4olpr1DWLgIyNxRhppD37EovzWgMPHk9Vs7uoFKLzc">
     <link rel="canonical" href="https://essamlibert.com/">
-    <link rel="alternate" hreflang="fr-BE" href="https://essamlibert.com/">
-    <link rel="alternate" hreflang="x-default" href="https://essamlibert.com/">
+    <meta name="theme-color" content="#070709">
+    <meta name="color-scheme" content="dark">
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://essamlibert.com/">
-    <meta property="og:title" content="Essam Libert | UX Designer Alternance Liège — Portfolio DAFA">
-    <meta property="og:description" content="Essam Libert, UX Designer en alternance à Liège, Belgique. Ancien agent X-Ray devenu Product Designer. Portfolio DAFA.">
-    <meta property="og:image" content="https://essamlibert.com/images/Profil.jpg">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Essam Libert">
     <meta property="og:locale" content="fr_BE">
+    <meta property="og:url" content="https://essamlibert.com/">
+    <meta property="og:title" content="Essam Libert — UX/UI Designer junior, accessibilité numérique (WCAG 2.2 AA)">
+    <meta property="og:description" content="UX/UI designer junior spécialisé en accessibilité, basé à Liège. Étude de cas : DAFA, une application complète, accessible et bilingue.">
+    <meta property="og:image" content="https://essamlibert.com/images/og-essam-libert.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Essam Libert, UX/UI Designer junior — accessibilité numérique (WCAG 2.2 AA), Liège.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Essam Libert | UX Designer Alternance Liège — Portfolio DAFA">
-    <meta name="twitter:description" content="Essam Libert, UX Designer en alternance à Liège, Belgique. Portfolio DAFA.">
-    <meta name="twitter:image" content="https://essamlibert.com/images/Profil.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css?v=7">
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="preload" href="css/bootstrap.min.css" as="style">
-    <link rel="preload" href="css/style.css?v=6" as="style">
-    <link rel="preload" as="image" href="images/Profil.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=6">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" media="print" onload="this.media='all'">
-    <style>
-    /* Dark theme */
-    body.apple-theme{background-color:#0a0a0a!important;color:#e4e4e9!important;}
-    body.bg-light-apple{background-color:#0a0a0a!important;}
-    .bg-light-apple{background-color:#16161a!important;}
-    .bg-white{background-color:#111115!important;}
-    .text-dark{color:#e4e4e9!important;}
-    .text-muted{color:#8e8e93!important;}
-    .border{border-color:rgba(255,255,255,.09)!important;}
-    .shadow-sm{box-shadow:0 1px 8px rgba(0,0,0,.55)!important;}
-    .shadow{box-shadow:0 4px 20px rgba(0,0,0,.6)!important;}
-
-    /* Hero ambient */
-    .hero-section{position:relative;overflow:hidden;}
-    .hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 75% 50%,rgba(0,242,255,.05) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 20% 70%,rgba(123,97,255,.05) 0%,transparent 70%);pointer-events:none;}
-
-    /* Portal section */
-    .portal-section{background:#070709;}
-    .portal-card{display:block;border-radius:24px;padding:3rem 2.5rem;text-decoration:none;color:inherit;min-height:420px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;}
-    .portal-card:hover{transform:translateY(-6px);box-shadow:0 32px 80px rgba(0,0,0,.7);}
-    .portal-dafa{background:linear-gradient(145deg,#08080d 0%,#10101a 100%);border:1px solid rgba(255,255,255,.07);}
-    .portal-dafa::before{content:'';position:absolute;top:-40%;right:-10%;width:65%;padding-bottom:65%;border-radius:50%;background:radial-gradient(circle,rgba(0,242,255,.07) 0%,transparent 65%);pointer-events:none;}
-    .portal-dafa::after{content:'DAFA';position:absolute;bottom:-.5rem;right:1.5rem;font-size:8rem;font-weight:900;opacity:.03;letter-spacing:-.05em;line-height:1;color:#fff;pointer-events:none;}
-    .portal-univers{background:linear-gradient(145deg,#120a25 0%,#0a1230 100%);border:1px solid rgba(123,97,255,.12);}
-    .portal-univers::before{content:'';position:absolute;bottom:-50%;left:-15%;width:75%;padding-bottom:75%;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,.1) 0%,transparent 65%);pointer-events:none;}
-    .portal-tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:1.5rem;}
-    .portal-title{font-size:3.5rem;font-weight:800;line-height:1.05;margin-bottom:1rem;}
-    .portal-desc{font-size:1rem;line-height:1.6;margin-bottom:2rem;max-width:340px;}
-    .portal-arrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;transition:gap .2s,opacity .2s;}
-    .portal-card:hover .portal-arrow{gap:.85rem;}
-
-    /* Et moi là-dedans */
-    .about-cta-section{background:linear-gradient(180deg,#070709 0%,#0a0a0f 100%);position:relative;}
-    .about-cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(123,97,255,.06) 0%,transparent 70%);pointer-events:none;}
-
-    /* Footer lisibilité */
-    footer .text-white-50{color:rgba(255,255,255,.72)!important;}
-    footer a.text-white-50:hover{color:#fff!important;}
-    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Essam Libert",
+      "jobTitle": "UX/UI Designer junior — accessibilité numérique (WCAG 2.2 AA)",
+      "description": "UX/UI designer junior spécialisé en accessibilité numérique (WCAG 2.2 AA), basé à Liège, Belgique.",
+      "url": "https://essamlibert.com/",
+      "image": "https://essamlibert.com/images/essam-libert-600.webp",
+      "email": "mailto:info@essamlibert.com",
+      "address": {"@type": "PostalAddress", "addressRegion": "Liège", "addressCountry": "BE"},
+      "sameAs": ["https://www.linkedin.com/in/essam-libert-b0673a38b"],
+      "knowsAbout": ["UX design", "UI design", "Accessibilité numérique", "WCAG 2.2", "Design system"]
+    }
+    </script>
 </head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<body class="apple-theme bg-light-apple d-flex flex-column min-vh-100">
-<div id="scroll-progress" aria-hidden="true"></div>
-
-<a href="#main-content" class="skip-link">Aller au contenu</a>
-<header>
-<nav class="nav-island" id="main-nav" aria-label="Navigation principale">
-    <a href="/" class="nav-active" aria-current="page">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</nav>
-<button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-</button>
-<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu principal">
-    <a href="/">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</div>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+            <li><a href="/" aria-current="page">Accueil</a></li>
+            <li><a href="/case-study">Étude de cas</a></li>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/essam-libert-cv.pdf">CV (PDF, 750 Ko)</a></li>
+            <li><a href="mailto:info@essamlibert.com">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<main id="main-content" class="flex-grow-1">
+<main id="contenu" tabindex="-1">
 
-    <!-- HERO -->
-    <section class="hero-section d-flex align-items-center pt-5 pb-5" style="padding-top:6rem!important;">
-        <div class="container pt-2 pb-4">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-7">
-                    <h1 class="display-1 fw-bold tracking-tight mb-4 animate-fade-in anim-delay-2" style="line-height:1.05;">
-                        Je détectais les failles<br>aux rayons X.<br><span class="text-gradient">Aujourd'hui, je les corrige en UX.</span>
-                    </h1>
-                    <p class="fs-4 text-muted mb-5 animate-fade-in anim-delay-3">
-                        Ancien agent de sûreté aéroportuaire devenu Product Designer. Je ne laisse aucune place à l'ambiguïté. Ni dans un couloir de contrôle, ni dans une interface.
-                    </p>
-                    <div class="d-flex flex-wrap gap-3 animate-fade-in anim-delay-4">
-                        <a href="images/CV_A4_UX_compressed.pdf" download="CV_Essam_Libert_UX_Designer.pdf" class="btn btn-primary btn-apple rounded-pill px-4 py-2 fw-bold shadow">
-                            <i class="bi bi-download me-2" aria-hidden="true"></i>Mon CV
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-5 text-center animate-fade-in anim-delay-3">
-                    <img src="images/Profil.jpg"
-                         onerror="this.onerror=null;this.src='images/essam.webp'"
-                         alt="Essam Libert, UX/UI Designer"
-                         class="img-fluid rounded-5 shadow-lg"
-                         width="320" height="320"
-                         style="max-width:300px;object-fit:cover;"
-                         fetchpriority="high">
-                </div>
+    <!-- Haut de page : qui, quoi, preuves -->
+    <section class="hero" aria-labelledby="titre-page">
+        <div class="container hero-grid">
+            <div>
+                <h1 id="titre-page" class="fade-in">
+                    <span class="hero-name">Essam Libert</span>
+                    <span class="hero-role">UX/UI Designer junior — accessibilité numérique</span>
+                </h1>
+                <p class="hero-claim fade-in fade-in-2">Je détectais les failles aux rayons X. <span class="text-gradient">Aujourd'hui, je les corrige en UX.</span></p>
+                <p class="lead fade-in fade-in-3">Ancien agent de sûreté aéroportuaire, je conçois des parcours numériques que tout le monde peut utiliser, y compris avec un lecteur d'écran.</p>
+
+                <h2 class="visually-hidden">En chiffres</h2>
+                <ul class="proofs" role="list">
+                    <li><span class="proof-value">100/100</span><span class="proof-label">accessibilité (Lighthouse)</span></li>
+                    <li><span class="proof-value">WCAG 2.2 AA</span><span class="proof-label">niveau de conformité visé</span></li>
+                    <li><span class="proof-value"><span aria-hidden="true">FR / EN</span><span class="visually-hidden">Français et anglais</span></span><span class="proof-label">une app complète, en deux langues</span></li>
+                </ul>
+                <p class="proofs-note">Mesures réalisées sur DAFA, l'application que j'ai conçue.</p>
+
+                <ul class="btn-row" role="list">
+                    <li><a class="btn btn-primary" href="/case-study">Voir l'étude de cas DAFA</a></li>
+                    <li><a class="btn btn-outline" href="/essam-libert-cv.pdf">Télécharger mon CV (PDF, 750 Ko)</a></li>
+                    <li><a class="btn btn-outline" href="mailto:info@essamlibert.com">Me contacter</a></li>
+                </ul>
+            </div>
+            <div class="hero-photo">
+                <img src="/images/essam-libert-360.webp"
+                     srcset="/images/essam-libert-360.webp 360w, /images/essam-libert-600.webp 600w"
+                     sizes="300px"
+                     width="360" height="480"
+                     alt="Portrait d'Essam Libert"
+                     fetchpriority="high">
             </div>
         </div>
     </section>
 
-    <!-- PORTAL -->
-    <section class="py-5 portal-section">
-        <div class="container py-5 reveal">
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <a href="case-study.html" class="portal-card portal-dafa d-flex flex-column h-100" aria-label="Découvrir le projet DAFA">
-                        <div class="portal-tag text-white-50">Étude de cas</div>
-                        <div class="portal-title text-white">DAFA</div>
-                        <p class="portal-desc text-white-50">Rendre une complexité technique aussi lisible qu'un feu rouge. Zéro formation, zéro notice. Juste une interface qui se comprend d'elle-même.</p>
-                        <div class="mt-auto">
-                            <span class="portal-arrow text-white-50">Découvrir le projet <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></span>
-                        </div>
-                    </a>
+    <!-- Ce que je fais -->
+    <section class="section section-alt" aria-labelledby="titre-competences">
+        <div class="container">
+            <div class="section-head">
+                <h2 id="titre-competences">Ce que je fais</h2>
+            </div>
+            <ul class="grid grid-3 list-reset" role="list">
+                <li class="card">
+                    <h3>Des parcours de bout en bout</h3>
+                    <p class="soft">Je conçois des parcours complets, de la première question de l'utilisateur à la dernière étape, pas des écrans isolés.</p>
+                </li>
+                <li class="card">
+                    <h3>L'accessibilité dès la conception</h3>
+                    <p class="soft">Contrastes, navigation au clavier, lecteurs d'écran, cibles tactiles : intégrés dès le départ, pas corrigés après coup.</p>
+                </li>
+                <li class="card">
+                    <h3>Un système de design cohérent</h3>
+                    <p class="soft">Couleurs, composants, thèmes clair et sombre : une base qui permet de construire vite sans perdre en cohérence.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Disponibilité -->
+    <div class="availability-band">
+        <div class="container">
+            <p>Disponible maintenant · Liège et environs, hybride ou télétravail.</p>
+        </div>
+    </div>
+
+    <!-- La preuve : DAFA -->
+    <section class="section" aria-labelledby="titre-dafa">
+        <div class="container">
+            <div class="grid grid-2 align-center">
+                <div>
+                    <span class="eyebrow">Étude de cas</span>
+                    <h2 id="titre-dafa">DAFA : savoir avant d'acheter si ses appareils vont fonctionner ensemble</h2>
+                    <p class="lead">Une télévision, une barre de son, une console, un câble : chacun fonctionne seul, mais mis bout à bout, souvent non. J'ai conçu une application pour répondre à cette question avant l'achat.</p>
+                    <p><a class="btn btn-primary" href="/case-study">Voir l'étude de cas DAFA</a></p>
                 </div>
-                <div class="col-lg-6">
-                    <a href="manifeste.html" class="portal-card portal-univers d-flex flex-column h-100" aria-label="Découvrir mon univers et ma vision">
-                        <div class="portal-tag" style="color:rgba(180,160,255,.55);">Vision & Manifeste</div>
-                        <div class="portal-title" style="background:linear-gradient(135deg,#c4aaff,#7b61ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Mon Univers</div>
-                        <p class="portal-desc" style="color:rgba(180,160,255,.6);">Pourquoi je fais ce métier, comment je pense, ce que je refuse de faire en design. Ma boussole.</p>
-                        <div class="mt-auto">
-                            <span class="portal-arrow" style="color:rgba(160,130,255,.65);">Explorer ma vision <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></span>
-                        </div>
-                    </a>
-                </div>
+                <ul class="card list-reset facts" role="list">
+                    <li>Une application d'environ <strong>40 écrans</strong>, en français et en anglais</li>
+                    <li>Conçue pour l'accessibilité dès le départ : visée <strong>WCAG 2.2 AA</strong></li>
+                    <li>Deux thèmes, clair et sombre, et un système de design</li>
+                    <li>Retenue par l'incubateur <strong>VentureLab</strong> le 3 novembre 2026</li>
+                    <li>Bêta auprès des premiers utilisateurs cet hiver</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- ET MOI LÀ-DEDANS ? -->
-    <section class="py-5 about-cta-section">
-        <div class="container py-5 text-center reveal">
-            <h2 class="display-5 fw-bold tracking-tight mb-4">Et moi là-dedans&nbsp;?</h2>
-            <p class="fs-4 text-muted mb-5 mx-auto" style="max-width:600px;">Un designer qui connaît ses propres angles morts.</p>
-            <div class="d-flex flex-wrap gap-3 justify-content-center">
-                <a href="mailto:info@essamlibert.com" class="btn btn-primary btn-apple rounded-pill px-4 py-2 fw-bold shadow">Me contacter</a>
-                <a href="https://www.linkedin.com/in/essam-libert-b0673a38b" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold">
-                    <i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn
-                </a>
-            </div>
+    <!-- Parcours -->
+    <section class="section section-alt" aria-labelledby="titre-parcours">
+        <div class="container center">
+            <h2 id="titre-parcours">D'agent de sûreté à designer</h2>
+            <p class="lead narrow-center">Repérer ce qui cloche avant que ça ne devienne un problème : c'était mon métier à l'aéroport, c'est aujourd'hui ma façon de concevoir des interfaces.</p>
+            <ul class="btn-row justify-center" role="list">
+                <li><a class="btn btn-outline" href="/a-propos">Lire mon parcours</a></li>
+                <li><a class="btn btn-primary" href="mailto:info@essamlibert.com">Me contacter</a></li>
+            </ul>
         </div>
     </section>
 
 </main>
 
-<footer class="bg-dark text-white py-5 border-top border-secondary border-opacity-25 mt-auto">
-    <div class="container">
-        <div class="row g-4 mb-4">
-            <div class="col-md-4">
-                <p class="fw-bold mb-1">ESSAM LIBERT</p>
-                <p class="small text-white-50 mb-3">UX Designer · Liège, Belgique</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Navigation</p>
-                <div class="d-flex flex-column gap-2">
-                    <a href="/" class="small text-white-50 text-decoration-none">Accueil</a>
-                    <a href="case-study.html" class="small text-white-50 text-decoration-none">Case Study</a>
-                    <a href="manifeste.html" class="small text-white-50 text-decoration-none">Manifeste</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Retrouvez-moi</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-                <a href="https://www.linkedin.com/in/essam-libert-b0673a38b" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn
-                </a>
-                <a href="https://www.figma.com/proto/SWCbHvDAKlID6yNduDaMsR/DAFA_App_Master_V3_Essam?node-id=145-176&scaling=scale-down&hide-ui=1" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-play-circle" aria-hidden="true"></i>Prototype DAFA
-                </a>
-            </div>
-        </div>
-        <div class="border-top border-secondary border-opacity-25 pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <p class="small text-white-50 mb-0">&copy; 2026 DAFA Project.</p>
-            <a href="legal.html" class="small text-white-50 text-decoration-none">Mentions Légales & RGPD</a>
-        </div>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-copy">© 2026 Essam Libert</p>
+        <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/essam-libert-b0673a38b">LinkedIn</a></li>
+            <li><a href="mailto:info@essamlibert.com">info@essamlibert.com</a></li>
+            <li><a href="/legal">Mentions légales &amp; accessibilité</a></li>
+        </ul>
     </div>
 </footer>
-
-<!-- Sticky CTA -->
-<div id="sticky-cta" class="position-fixed d-flex flex-column gap-2 align-items-end" aria-label="Actions rapides" style="bottom:1.5rem;right:1.5rem;z-index:1000;opacity:0;transform:translateY(12px);transition:opacity 0.35s ease,transform 0.35s ease;pointer-events:none;">
-    <a href="images/CV_A4_UX_compressed.pdf" download="CV_Essam_Libert_UX_Designer.pdf" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-lg d-flex align-items-center gap-2">
-        <i class="bi bi-download" aria-hidden="true"></i>Mon CV
-    </a>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-<script src="js/animations.js" defer></script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Essam Libert",
-  "jobTitle": "UX/UI Designer",
-  "description": "UX Designer en alternance · Liège, Belgique. Ancien agent X-Ray devenu Product Designer. Expert IA certifié Google (200h). Alternance 2026.",
-  "url": "https://essamlibert.com/",
-  "image": "https://essamlibert.com/images/Profil.jpg",
-  "email": "info@essamlibert.com",
-  "telephone": "+32492617614",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Amay",
-    "addressRegion": "Liège",
-    "addressCountry": "BE"
-  },
-  "sameAs": ["https://www.linkedin.com/in/essam-libert-b0673a38b"],
-  "knowsAbout": ["UX Design", "UI Design", "Figma", "Design System", "Prototypage haute-fidélité", "HTML", "CSS", "Bootstrap", "Intelligence Artificielle", "Google Analytics"]
-}
-</script>
-
-
 </body>
 </html>
