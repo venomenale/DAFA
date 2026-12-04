@@ -327,3 +327,9 @@ figure{margin:0;}
 .summary{margin-top:0;}
 .card.list-reset{padding:clamp(1.25rem,3vw,2rem);}
 main:focus{outline:none;}
+
+/* Captures de l'application */
+.app-shot{width:100%;max-width:260px;border-radius:28px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 64px rgba(0,0,0,.6);}
+.example-figure{display:grid;gap:1.5rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,3vw,2rem);}
+@media (min-width:720px){.example-figure{grid-template-columns:minmax(0,260px) minmax(0,1fr);}}
+.example-figure figcaption{display:grid;gap:.5rem;font-size:1.05rem;}

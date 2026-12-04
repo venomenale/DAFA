@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DAFA — étude de cas UX/UI et accessibilité | Essam Libert</title>
-    <meta name="description" content="Étude de cas DAFA : une application d'environ 40 écrans, en français et en anglais, conçue pour l'accessibilité (WCAG 2.2 AA, 100/100 Lighthouse). Méthode, parcours et décisions.">
+    <meta name="description" content="Étude de cas DAFA : une application d'environ 40 écrans, en français et en anglais, conçue pour l'accessibilité (visée WCAG 2.2 AA). Méthode, parcours et décisions.">
     <link rel="canonical" href="https://essamlibert.com/case-study">
     <meta name="theme-color" content="#070709">
     <meta name="color-scheme" content="dark">
@@ -70,15 +70,15 @@
                 </div>
                 <div>
                     <dt>Durée</dt>
-                    <dd>2025 – aujourd'hui <span class="todo">[À CONFIRMER : mois de début]</span></dd>
+                    <dd>Avril 2026 – aujourd'hui <span class="todo">[À CONFIRMER : mois de début de la conception, s'il est antérieur au code]</span></dd>
                 </div>
                 <div>
                     <dt>Résultat</dt>
-                    <dd>Une application d'environ 40 écrans, en français et en anglais, 100/100 en accessibilité, retenue par l'incubateur VentureLab (novembre 2026).</dd>
+                    <dd>Une application d'environ 40 écrans, en français et en anglais, conçue pour l'accessibilité, retenue par l'incubateur VentureLab (novembre 2026).</dd>
                 </div>
                 <div>
                     <dt>Outils</dt>
-                    <dd><span class="todo">[À CONFIRMER : liste exacte des outils]</span></dd>
+                    <dd>React et TypeScript, Supabase, Cloudflare Pages, Claude Code (IA pour le développement), Vitest pour les tests, Lighthouse et un scanner d'accessibilité dans la chaîne de mise en ligne. <span class="todo">[À CONFIRMER : outils de conception]</span></dd>
                 </div>
             </dl>
         </div>
@@ -126,20 +126,48 @@
                 <span class="eyebrow">Un parcours de A à Z</span>
                 <h2 id="titre-parcours">Vendre un appareil d'occasion</h2>
                 <p class="lead">Pour chaque étape : le problème, ma décision, et ce que j'ai écarté.</p>
-                <p class="todo">[À CONFIRMER : Essam valide, corrige et complète les décisions ci-dessous, et fournit une capture par étape.]</p>
+                <p class="todo">[À CONFIRMER : captures des étapes 3 à 5, et le «&nbsp;problème&nbsp;» des étapes 1 et 5.]</p>
             </div>
 
             <ol class="steps">
                 <li class="step">
                     <figure>
-                        <div class="shot-placeholder">Capture à fournir : le check-up guidé de l'appareil</div>
-                        <figcaption>Étape 1 · Le check-up avant publication</figcaption>
+                        <img class="app-shot" src="/images/dafa-vendre-choisir.webp" width="560" height="1009" loading="lazy" alt="Écran «&nbsp;Vendre&nbsp;», choisir un appareil : la liste des appareils déjà enregistrés par le vendeur (un moniteur, un téléviseur et deux consoles). La Nintendo Switch 2 est sélectionnée, puis le bouton «&nbsp;Continuer&nbsp;».">
+                        <figcaption>Étape 1 · Choisir l'appareil à vendre (prix d'achat masqués)</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Partir des appareils que le vendeur possède déjà</h3>
+                        <dl class="decision">
+                            <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER : le problème de départ]</span></dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Le vendeur choisit l'appareil à vendre dans la liste de ceux qu'il a déjà enregistrés dans DAFA, au lieu de tout ressaisir.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                        </dl>
+                    </div>
+                </li>
+                <li class="step">
+                    <figure>
+                        <img class="app-shot" src="/images/dafa-vendre-photos.webp" width="560" height="1009" loading="lazy" alt="Étape 1 sur 4 de l'annonce, «&nbsp;Photos&nbsp;» : une zone pour ajouter des photos, et un message qui explique qu'au moins une photo de l'appareil réel est obligatoire. Le bouton du bas indique «&nbsp;Ajoute au moins une photo&nbsp;».">
+                        <figcaption>Étape 2 · Les photos de l'appareil réel</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Une photo réelle obligatoire, et un bouton qui dit ce qui manque</h3>
+                        <dl class="decision">
+                            <div class="is-problem"><dt>Le problème</dt><dd>Sans photo, l'acheteur ne verrait que la photo catalogue du produit neuf, pas l'appareil qu'il va recevoir.</dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Au moins une photo de l'appareil réel est obligatoire, et l'écran explique pourquoi. Tant qu'elle manque, le bouton n'affiche pas «&nbsp;Continuer&nbsp;» mais «&nbsp;Ajoute au moins une photo&nbsp;» : le vendeur sait exactement quoi faire.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                        </dl>
+                    </div>
+                </li>
+                <li class="step">
+                    <figure>
+                        <div class="shot-placeholder">Capture à fournir : l'étape «&nbsp;État&nbsp;» : le check-up guidé de l'appareil</div>
+                        <figcaption>Étape 3 · L'état de l'appareil</figcaption>
                     </figure>
                     <div>
                         <h3>Un check-up guidé avant de publier l'annonce</h3>
                         <dl class="decision">
                             <div class="is-problem"><dt>Le problème</dt><dd>L'acheteur d'occasion ne sait pas ce qu'il achète.</dd></div>
-                            <div class="is-choice"><dt>Ma décision</dt><dd>Le vendeur passe en revue l'appareil point par point avant publication.</dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Le vendeur déclare l'état de l'appareil point par point avant que l'annonce soit publiée.</dd></div>
                             <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>La description libre, qui laisse tout à la bonne volonté du vendeur.</dd></div>
                         </dl>
                     </div>
@@ -147,13 +175,13 @@
                 <li class="step">
                     <figure>
                         <div class="shot-placeholder">Capture à fournir : le choix de la remise en main propre</div>
-                        <figcaption>Étape 2 · La remise de l'appareil</figcaption>
+                        <figcaption>Étape 4 · La remise de l'appareil</figcaption>
                     </figure>
                     <div>
                         <h3>La remise en main propre plutôt que la livraison</h3>
                         <dl class="decision">
                             <div class="is-problem"><dt>Le problème</dt><dd>La peur d'être arnaqué, des deux côtés.</dd></div>
-                            <div class="is-choice"><dt>Ma décision</dt><dd>L'acheteur voit l'appareil avant que le paiement soit libéré au vendeur.</dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Aucune livraison. La commande suit trois étapes : payée, remise en main propre, puis paiement libéré au vendeur. L'acheteur voit l'appareil avant que l'argent n'arrive au vendeur.</dd></div>
                             <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>L'envoi postal, qui déplace le risque sans le résoudre.</dd></div>
                         </dl>
                     </div>
@@ -161,28 +189,14 @@
                 <li class="step">
                     <figure>
                         <div class="shot-placeholder">Capture à fournir : le profil vendeur et ses repères positifs</div>
-                        <figcaption>Étape 3 · Choisir à qui acheter</figcaption>
+                        <figcaption>Étape 5 · Choisir à qui acheter</figcaption>
                     </figure>
                     <div>
                         <h3>Mettre en avant le bon vendeur, ne jamais pointer le mauvais</h3>
                         <dl class="decision">
                             <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER : le problème de départ]</span></dd></div>
-                            <div class="is-choice"><dt>Ma décision</dt><dd>Des repères positifs (échelons, remise rapide) plutôt que des marques négatives.</dd></div>
-                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>Afficher les litiges en public, ce qui fait fuir sans aider à choisir.</dd></div>
-                        </dl>
-                    </div>
-                </li>
-                <li class="step">
-                    <figure>
-                        <div class="shot-placeholder">Capture à fournir : étape 4 du parcours</div>
-                        <figcaption>Étape 4 · <span class="todo">[À CONFIRMER]</span></figcaption>
-                    </figure>
-                    <div>
-                        <h3><span class="todo">[À CONFIRMER : 4e décision, facultative]</span></h3>
-                        <dl class="decision">
-                            <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
-                            <div class="is-choice"><dt>Ma décision</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
-                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>Des repères positifs plutôt que des marques négatives : des échelons de vendeur et un badge «&nbsp;Remise rapide&nbsp;». Avant sa première vente, un vendeur apparaît simplement comme «&nbsp;Nouveau vendeur&nbsp;», sans aucun chiffre.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>Afficher les litiges en public, ce qui fait fuir sans aider à choisir. Les litiges ne sont jamais montrés aux acheteurs : seul le vendeur voit les siens.</dd></div>
                         </dl>
                     </div>
                 </li>
@@ -196,51 +210,60 @@
             <div class="highlight">
                 <span class="eyebrow">Accessibilité</span>
                 <h2 id="titre-a11y">L'accessibilité, dès la conception</h2>
-                <p class="lead prose">Six règles appliquées à chaque écran, pas une vérification de dernière minute.</p>
+                <p class="lead prose">Six règles que je m'impose sur chaque écran, dès la conception, plutôt qu'une vérification de dernière minute.</p>
 
                 <ol class="rules">
                     <li class="card">
                         <span class="card-num" aria-hidden="true">1</span>
                         <h3>De vrais boutons</h3>
                         <p class="soft">Jamais une zone cliquable bricolée : un vrai bouton est annoncé comme tel et s'utilise au clavier.</p>
-                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> «&nbsp;Retirer une photo&nbsp;» et «&nbsp;Modifier l'annonce&nbsp;» sont de vrais boutons. Le contrôle automatique refuse toute zone cliquable qui n'en est pas un.</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">2</span>
                         <h3>Des cibles tactiles d'au moins 44 px</h3>
                         <p class="soft">Assez grandes pour être touchées sans viser, même avec un tremblement ou une main occupée.</p>
-                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> les choix d'état du check-up font au moins 44 px de haut, et la case «&nbsp;J'ai remis la facture&nbsp;» se coche en touchant n'importe où sur la ligne.</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">3</span>
                         <h3>Une étiquette sur chaque icône seule</h3>
                         <p class="soft">Une icône sans texte reçoit une étiquette lue à voix haute par le lecteur d'écran.</p>
-                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> la petite croix sur une photo est lue «&nbsp;Retirer la photo 2&nbsp;». Le curseur d'état est lu «&nbsp;État déclaré : Très bon, 8 sur 10&nbsp;».</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">4</span>
                         <h3>Une étiquette liée à chaque champ</h3>
                         <p class="soft">Chaque champ de formulaire dit ce qu'il attend, même quand on ne le voit pas.</p>
-                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> le champ prix a son étiquette liée, et un message d'erreur est rattaché au champ s'il dépasse le maximum. L'absence de photo est annoncée aux lecteurs d'écran.</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">5</span>
                         <h3>La couleur ne parle jamais seule</h3>
                         <p class="soft">Une information portée par une couleur l'est aussi par un texte ou une icône.</p>
-                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> le badge «&nbsp;Remise rapide&nbsp;» est vert, mais toujours écrit en toutes lettres. Autre exemple juste en dessous : le coffre-fort des garanties.</p>
                     </li>
                     <li class="card">
                         <span class="card-num" aria-hidden="true">6</span>
                         <h3>Les animations s'arrêtent sur demande</h3>
-                        <p class="soft">La préférence « réduire les animations » du téléphone est respectée.</p>
-                        <p class="small"><span class="todo">[À CONFIRMER : exemple concret dans l'app]</span></p>
+                        <p class="soft">La préférence «&nbsp;réduire les animations&nbsp;» du téléphone est respectée.</p>
+                        <p class="small soft"><strong>Dans DAFA :</strong> l'app suit ce réglage du téléphone, et propose aussi son propre réglage.</p>
                     </li>
                 </ol>
+
+                <figure class="example-figure mt-lg">
+                    <img class="app-shot" src="/images/dafa-garanties.webp" width="560" height="1009" loading="lazy" alt="Écran «&nbsp;Garanties&nbsp;» du coffre-fort : quatre appareils. Pour chacun, le statut «&nbsp;Active&nbsp;» est écrit en toutes lettres, avec la date d'expiration, le nombre de jours restants et une barre de progression verte. En haut : 4 appareils, 4 garanties actives, 0 expirée.">
+                    <figcaption>
+                        <strong>Exemple de la règle 5 : le coffre-fort des garanties.</strong>
+                        <span class="soft">La barre verte n'est jamais seule à dire qu'une garantie est valable : le statut «&nbsp;Active&nbsp;», la date d'expiration et le nombre de jours restants sont écrits en toutes lettres. Une personne qui ne distingue pas le vert a la même information.</span>
+                    </figcaption>
+                </figure>
 
                 <h3 class="mt-lg">La preuve</h3>
                 <div class="grid grid-2 align-center">
                     <div class="prose">
-                        <p class="soft">Un contrôle automatique bloque toute mise en ligne qui ajouterait un défaut d'accessibilité, et il est à <strong>0 erreur</strong>. Score Lighthouse en accessibilité : <strong>100/100</strong>.</p>
+                        <p class="soft">Un contrôle automatique bloque toute mise en ligne qui ajouterait un défaut d'accessibilité. Un outil automatique ne voit pas tout : il ne remplace pas une vérification humaine.</p>
+                        <p class="todo">[EN ATTENTE : capture et score Lighthouse, après la correction du bouton «&nbsp;afficher le mot de passe&nbsp;» côté DAFA. Mesure actuelle : 95 en accessibilité, à ne pas publier.]</p>
                         <p class="todo">[À CONFIRMER : un test réel avec VoiceOver ou NVDA a-t-il été fait ? Si oui, raconter un problème trouvé et sa correction ; sinon, ce paragraphe est supprimé.]</p>
                     </div>
                     <figure class="mb-0">
@@ -276,7 +299,7 @@
                 <span class="eyebrow">Où en est le projet</span>
                 <h2 id="titre-etat">Aujourd'hui</h2>
                 <ol class="timeline">
-                    <li><span class="when">2025</span> <span class="soft">Début de la conception. <span class="todo">[À CONFIRMER : mois]</span></span></li>
+                    <li><span class="when">Avril 2026</span> <span class="soft">Début du développement de l'application. <span class="todo">[À CONFIRMER : mois de début de la conception, s'il est antérieur]</span></span></li>
                     <li><time datetime="2026-11-03">3 novembre 2026</time> <span class="soft">Retenu par l'incubateur VentureLab (région liégeoise) : 45 heures d'accompagnement avec un coach.</span></li>
                     <li><span class="when">Cet hiver</span> <span class="soft">Bêta auprès des premiers utilisateurs.</span></li>
                 </ol>
