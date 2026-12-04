@@ -47,7 +47,7 @@
             <li><a href="/">Accueil</a></li>
             <li><a href="/case-study" aria-current="page">Étude de cas</a></li>
             <li><a href="/a-propos">À propos</a></li>
-            <li><a href="/essam-libert-cv.pdf">CV (PDF, 750 Ko)</a></li>
+            <li><a href="/essam-libert-cv.pdf">CV (PDF, 45 Ko)</a></li>
             <li><a href="mailto:info@essamlibert.com">Contact</a></li>
         </ul>
     </nav>
@@ -66,11 +66,11 @@
             <dl class="summary">
                 <div>
                     <dt>Rôle</dt>
-                    <dd>Conception produit de bout en bout : recherche, parcours, système de design, accessibilité, spécifications. <span class="todo">[À CONFIRMER : formulation du travail à deux et du rôle de l'IA]</span></dd>
+                    <dd>Conception produit de bout en bout : recherche, parcours, système de design, accessibilité, spécifications.</dd>
                 </div>
                 <div>
                     <dt>Durée</dt>
-                    <dd>Avril 2026 – aujourd'hui <span class="todo">[À CONFIRMER : mois de début de la conception, s'il est antérieur au code]</span></dd>
+                    <dd>Avril 2026 – aujourd'hui</dd>
                 </div>
                 <div>
                     <dt>Résultat</dt>
@@ -78,7 +78,7 @@
                 </div>
                 <div>
                     <dt>Outils</dt>
-                    <dd>React et TypeScript, Supabase, Cloudflare Pages, Claude Code (IA pour le développement), Vitest pour les tests, Lighthouse et un scanner d'accessibilité dans la chaîne de mise en ligne. <span class="todo">[À CONFIRMER : outils de conception]</span></dd>
+                    <dd>React et TypeScript, Supabase, Cloudflare Pages, Claude Code (IA pour le développement), Vitest pour les tests, Lighthouse et un scanner d'accessibilité dans la chaîne de mise en ligne.</dd>
                 </div>
             </dl>
         </div>
@@ -94,7 +94,6 @@
                     <p>J'avais acheté du matériel qui ne fonctionnait pas comme annoncé. J'ai cherché pendant près de quatre mois et dépensé environ 250 € en accessoires inutiles. Quand j'ai enfin compris la cause, j'ai constaté qu'elle n'était écrite sur aucune fiche produit.</p>
                 </blockquote>
                 <p>Une télévision, une barre de son, une console, un câble : chacun fonctionne seul, mais mis bout à bout, souvent non, et personne ne dit pourquoi. C'est un problème qui coûte de l'argent à beaucoup de gens sans qu'ils le sachent.</p>
-                <p class="todo">[À CONFIRMER : citations publiques de forums, uniquement si elles sont réelles (texte exact et site), sans nom d'utilisateur. Sinon, ce bloc est supprimé.]</p>
             </div>
         </div>
     </section>
@@ -105,6 +104,7 @@
             <div class="prose">
                 <span class="eyebrow">Mon rôle</span>
                 <h2 id="titre-role">Ce que j'ai fait sur DAFA</h2>
+                <p class="lead">J'ai conçu DAFA et je l'ai développée en pilotant des outils d'IA : je définis les parcours, les écrans, les règles et les exigences d'accessibilité ; l'IA écrit le code ; je relis, je teste et je tranche.</p>
                 <ul>
                     <li>Recherche du besoin</li>
                     <li>Cartographie des parcours</li>
@@ -114,7 +114,6 @@
                     <li>Rédaction des spécifications</li>
                     <li>Pilotage d'outils d'IA pour construire l'application</li>
                 </ul>
-                <p class="todo">[À CONFIRMER : comment présenter honnêtement la collaboration à deux (qui fait quoi) et la place du développement assisté par IA.]</p>
             </div>
         </div>
     </section>
@@ -126,7 +125,6 @@
                 <span class="eyebrow">Un parcours de A à Z</span>
                 <h2 id="titre-parcours">Vendre un appareil d'occasion</h2>
                 <p class="lead">Pour chaque étape : le problème, ma décision, et ce que j'ai écarté.</p>
-                <p class="todo">[À CONFIRMER : captures des étapes 3 à 5, et le «&nbsp;problème&nbsp;» des étapes 1 et 5.]</p>
             </div>
 
             <ol class="steps">
@@ -138,9 +136,9 @@
                     <div>
                         <h3>Partir des appareils que le vendeur possède déjà</h3>
                         <dl class="decision">
-                            <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER : le problème de départ]</span></dd></div>
-                            <div class="is-choice"><dt>Ma décision</dt><dd>Le vendeur choisit l'appareil à vendre dans la liste de ceux qu'il a déjà enregistrés dans DAFA, au lieu de tout ressaisir.</dd></div>
-                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                            <div class="is-problem"><dt>Le problème</dt><dd>Une annonce d'occasion décrit souvent mal l'appareil : référence approximative, caractéristiques recopiées à la main.</dd></div>
+                            <div class="is-choice"><dt>Ma décision</dt><dd>On vend un appareil déjà enregistré dans son inventaire DAFA. Le modèle exact est repris tel quel.</dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>Le titre et la fiche saisis librement, source d'erreurs et d'annonces floues.</dd></div>
                         </dl>
                     </div>
                 </li>
@@ -154,16 +152,13 @@
                         <dl class="decision">
                             <div class="is-problem"><dt>Le problème</dt><dd>Sans photo, l'acheteur ne verrait que la photo catalogue du produit neuf, pas l'appareil qu'il va recevoir.</dd></div>
                             <div class="is-choice"><dt>Ma décision</dt><dd>Au moins une photo de l'appareil réel est obligatoire, et l'écran explique pourquoi. Tant qu'elle manque, le bouton n'affiche pas «&nbsp;Continuer&nbsp;» mais «&nbsp;Ajoute au moins une photo&nbsp;» : le vendeur sait exactement quoi faire.</dd></div>
-                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd><span class="todo">[À CONFIRMER]</span></dd></div>
+                            <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>La photo du catalogue : elle montre le produit neuf, pas l'appareil qu'on achète. C'est ce que dit l'app elle-même : «&nbsp;Au moins une photo de TON appareil est obligatoire&nbsp;».</dd></div>
                         </dl>
                     </div>
                 </li>
-                <li class="step">
-                    <figure>
-                        <div class="shot-placeholder">Capture à fournir : l'étape «&nbsp;État&nbsp;» : le check-up guidé de l'appareil</div>
-                        <figcaption>Étape 3 · L'état de l'appareil</figcaption>
-                    </figure>
+                <li class="step step-text">
                     <div>
+                        <p class="step-label">Étape 3 · L'état de l'appareil</p>
                         <h3>Un check-up guidé avant de publier l'annonce</h3>
                         <dl class="decision">
                             <div class="is-problem"><dt>Le problème</dt><dd>L'acheteur d'occasion ne sait pas ce qu'il achète.</dd></div>
@@ -172,12 +167,9 @@
                         </dl>
                     </div>
                 </li>
-                <li class="step">
-                    <figure>
-                        <div class="shot-placeholder">Capture à fournir : le choix de la remise en main propre</div>
-                        <figcaption>Étape 4 · La remise de l'appareil</figcaption>
-                    </figure>
+                <li class="step step-text">
                     <div>
+                        <p class="step-label">Étape 4 · La remise de l'appareil</p>
                         <h3>La remise en main propre plutôt que la livraison</h3>
                         <dl class="decision">
                             <div class="is-problem"><dt>Le problème</dt><dd>La peur d'être arnaqué, des deux côtés.</dd></div>
@@ -186,15 +178,12 @@
                         </dl>
                     </div>
                 </li>
-                <li class="step">
-                    <figure>
-                        <div class="shot-placeholder">Capture à fournir : le profil vendeur et ses repères positifs</div>
-                        <figcaption>Étape 5 · Choisir à qui acheter</figcaption>
-                    </figure>
+                <li class="step step-text">
                     <div>
+                        <p class="step-label">Étape 5 · Choisir à qui acheter</p>
                         <h3>Mettre en avant le bon vendeur, ne jamais pointer le mauvais</h3>
                         <dl class="decision">
-                            <div class="is-problem"><dt>Le problème</dt><dd><span class="todo">[À CONFIRMER : le problème de départ]</span></dd></div>
+                            <div class="is-problem"><dt>Le problème</dt><dd>Face à un inconnu, l'acheteur d'occasion ne sait pas à qui il a affaire. Afficher les mauvais points fait fuir sans l'aider à choisir, et décourage les vendeurs honnêtes.</dd></div>
                             <div class="is-choice"><dt>Ma décision</dt><dd>Des repères positifs plutôt que des marques négatives : des échelons de vendeur et un badge «&nbsp;Remise rapide&nbsp;». Avant sa première vente, un vendeur apparaît simplement comme «&nbsp;Nouveau vendeur&nbsp;», sans aucun chiffre.</dd></div>
                             <div class="is-dropped"><dt>Ce que j'ai écarté, et pourquoi</dt><dd>Afficher les litiges en public, ce qui fait fuir sans aider à choisir. Les litiges ne sont jamais montrés aux acheteurs : seul le vendeur voit les siens.</dd></div>
                         </dl>
@@ -260,16 +249,8 @@
                 </figure>
 
                 <h3 class="mt-lg">La preuve</h3>
-                <div class="grid grid-2 align-center">
-                    <div class="prose">
-                        <p class="soft">Un contrôle automatique bloque toute mise en ligne qui ajouterait un défaut d'accessibilité. Un outil automatique ne voit pas tout : il ne remplace pas une vérification humaine.</p>
-                        <p class="todo">[EN ATTENTE : capture et score Lighthouse, après la correction du bouton «&nbsp;afficher le mot de passe&nbsp;» côté DAFA. Mesure actuelle : 95 en accessibilité, à ne pas publier.]</p>
-                        <p class="todo">[À CONFIRMER : un test réel avec VoiceOver ou NVDA a-t-il été fait ? Si oui, raconter un problème trouvé et sa correction ; sinon, ce paragraphe est supprimé.]</p>
-                    </div>
-                    <figure class="mb-0">
-                        <div class="shot-placeholder wide">Capture à fournir : rapport Lighthouse de DAFA (le texte alternatif donnera les quatre scores)</div>
-                        <figcaption class="small muted">Rapport Lighthouse de DAFA</figcaption>
-                    </figure>
+                <div class="prose">
+                    <p class="soft">Un contrôle automatique bloque toute mise en ligne qui ajouterait un défaut d'accessibilité. Un outil automatique ne voit pas tout : il ne remplace pas une vérification humaine.</p>
                 </div>
             </div>
         </div>
@@ -278,16 +259,10 @@
     <!-- 6. Le système de design -->
     <section class="section section-alt" aria-labelledby="titre-systeme">
         <div class="container">
-            <div class="grid grid-2 align-center">
-                <div class="prose">
-                    <span class="eyebrow">Système de design</span>
-                    <h2 id="titre-systeme">Une base commune pour 40 écrans</h2>
-                    <p class="soft">Deux thèmes, clair et sombre. Une palette de cinq couleurs tirée du logo. Des composants partagés, pour construire vite sans perdre en cohérence.</p>
-                </div>
-                <figure class="mb-0">
-                    <div class="shot-placeholder wide">Image à fournir : la palette et deux composants, dans les thèmes clair et sombre</div>
-                    <figcaption class="small muted">La palette et deux composants, dans les deux thèmes</figcaption>
-                </figure>
+            <div class="prose">
+                <span class="eyebrow">Système de design</span>
+                <h2 id="titre-systeme">Une base commune pour 40 écrans</h2>
+                <p class="soft">Deux thèmes, clair et sombre. Une palette de cinq couleurs tirée du logo. Des composants partagés, pour construire vite sans perdre en cohérence.</p>
             </div>
         </div>
     </section>
@@ -299,7 +274,7 @@
                 <span class="eyebrow">Où en est le projet</span>
                 <h2 id="titre-etat">Aujourd'hui</h2>
                 <ol class="timeline">
-                    <li><span class="when">Avril 2026</span> <span class="soft">Début du développement de l'application. <span class="todo">[À CONFIRMER : mois de début de la conception, s'il est antérieur]</span></span></li>
+                    <li><span class="when">Avril 2026</span> <span class="soft">Début du développement de l'application.</span></li>
                     <li><time datetime="2026-11-03">3 novembre 2026</time> <span class="soft">Retenu par l'incubateur VentureLab (région liégeoise) : 45 heures d'accompagnement avec un coach.</span></li>
                     <li><span class="when">Cet hiver</span> <span class="soft">Bêta auprès des premiers utilisateurs.</span></li>
                 </ol>
@@ -314,7 +289,11 @@
             <div class="prose">
                 <span class="eyebrow">Bilan</span>
                 <h2 id="titre-appris">Ce que j'ai appris</h2>
-                <p class="todo">[À CONFIRMER : trois phrases, à écrire avec Essam.]</p>
+                <ol class="learned">
+                    <li><strong>Mesurer avant d'affirmer</strong> : je pensais l'accueil de DAFA à 100 sur Lighthouse, la mesure a dit 95. J'ai corrigé avant de l'écrire.</li>
+                    <li><strong>Un contrôle automatique attrape les oublis, pas tout</strong> : un bouton trop petit lui avait échappé. L'accessibilité se pense dès la conception, puis se vérifie à la main.</li>
+                    <li><strong>Un parcours se juge de bout en bout, jamais écran par écran</strong> : une incohérence isolée est souvent une pièce pas encore reliée.</li>
+                </ol>
             </div>
         </div>
     </section>
@@ -326,7 +305,7 @@
             <p class="lead narrow-center">Disponible maintenant · Liège et environs, hybride ou télétravail.</p>
             <ul class="btn-row justify-center" role="list">
                 <li><a class="btn btn-primary" href="mailto:info@essamlibert.com">Me contacter</a></li>
-                <li><a class="btn btn-outline" href="/essam-libert-cv.pdf">Télécharger mon CV (PDF, 750 Ko)</a></li>
+                <li><a class="btn btn-outline" href="/essam-libert-cv.pdf">Télécharger mon CV (PDF, 45 Ko)</a></li>
             </ul>
         </div>
     </section>
@@ -339,6 +318,7 @@
         <ul class="footer-links">
             <li><a href="https://www.linkedin.com/in/essam-libert-b0673a38b">LinkedIn</a></li>
             <li><a href="mailto:info@essamlibert.com">info@essamlibert.com</a></li>
+            <li><a href="/cv">CV (version web)</a></li>
             <li><a href="/legal">Mentions légales &amp; accessibilité</a></li>
         </ul>
     </div>
