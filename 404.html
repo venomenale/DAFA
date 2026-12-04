@@ -1,135 +1,55 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="dark">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page introuvable · Essam Libert</title>
-    <meta name="description" content="Page introuvable. Retournez à l'accueil du portfolio d'Essam Libert, UX Designer.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable | Essam Libert</title>
+    <meta name="description" content="Cette page n'existe pas ou a été déplacée. Retournez à l'accueil du portfolio d'Essam Libert.">
     <meta name="robots" content="noindex">
-
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
-
-    <link rel="preload" href="css/bootstrap.min.css" as="style">
-    <link rel="preload" href="css/style.css?v=6" as="style">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=6">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" media="print" onload="this.media='all'">
-
-    <style>
-    body.apple-theme{background-color:#070709!important;color:#e4e4e9!important;}
-    footer .text-white-50{color:rgba(255,255,255,.72)!important;}
-    footer a.text-white-50:hover{color:#fff!important;}
-
-    .error-glow{
-        font-size:clamp(6rem,22vw,14rem);
-        font-weight:800;
-        letter-spacing:-.04em;
-        line-height:1;
-        background:linear-gradient(135deg,#00f2ff 0%,#7b61ff 100%);
-        -webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;
-        background-clip:text;
-        filter:drop-shadow(0 0 60px rgba(0,242,255,.18));
-    }
-    .error-card{
-        background:rgba(255,255,255,.04);
-        border:1px solid rgba(255,255,255,.08);
-        border-radius:28px;
-        padding:clamp(2rem,6vw,4rem);
-        max-width:600px;
-        margin:0 auto;
-    }
-    </style>
+    <meta name="theme-color" content="#070709">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css?v=7">
 </head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<body class="apple-theme d-flex flex-column min-vh-100">
-
-<a href="#main-content" class="skip-link">Aller au contenu</a>
-<header>
-<nav class="nav-island" id="main-nav" aria-label="Navigation principale">
-    <a href="/">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</nav>
-<button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-</button>
-<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu principal">
-    <a href="/">Accueil</a>
-    <a href="case-study.html">Case Study</a>
-    <a href="manifeste.html">Manifeste</a>
-</div>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/case-study">Étude de cas</a></li>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/essam-libert-cv.pdf">CV (PDF, 750 Ko)</a></li>
+            <li><a href="mailto:info@essamlibert.com">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<main id="main-content" class="flex-grow-1 d-flex align-items-center justify-content-center py-5" style="padding-top:6rem!important;">
-    <div class="container text-center">
-        <div class="error-card">
-            <p class="error-glow mb-0">404</p>
-            <h1 class="h2 fw-bold mb-3 mt-2">Cette page n'existe pas.</h1>
-            <p class="mb-5" style="color:rgba(255,255,255,.55);font-size:1.05rem;">
-                Comme une fiche technique mal rédigée&nbsp;: l'information que vous cherchez n'est pas là où elle devrait être.
-            </p>
-            <div class="d-flex flex-wrap gap-3 justify-content-center">
-                <a href="/" class="btn btn-primary fw-bold rounded-pill px-4 py-2">
-                    <i class="bi bi-house-fill me-2" aria-hidden="true"></i>Retour à l'accueil
-                </a>
-                <a href="case-study.html" class="btn btn-outline-light fw-bold rounded-pill px-4 py-2">
-                    Case Study
-                </a>
-                <a href="mailto:info@essamlibert.com" class="btn btn-outline-light fw-bold rounded-pill px-4 py-2">
-                    <i class="bi bi-envelope me-2" aria-hidden="true"></i>Me contacter
-                </a>
-            </div>
+<main id="contenu" tabindex="-1">
+    <section class="section center" aria-labelledby="titre-page">
+        <div class="container container-narrow">
+            <p class="error-code text-gradient" aria-hidden="true">404</p>
+            <h1 id="titre-page">Cette page est introuvable</h1>
+            <p class="lead narrow-center">Elle n'existe pas ou a été déplacée. Le reste du site, lui, est bien là.</p>
+            <ul class="btn-row justify-center" role="list">
+                <li><a class="btn btn-primary" href="/">Retour à l'accueil</a></li>
+                <li><a class="btn btn-outline" href="/case-study">Voir l'étude de cas DAFA</a></li>
+            </ul>
         </div>
-    </div>
+    </section>
 </main>
 
-<footer class="py-5 mt-auto" style="background:#05050a;border-top:1px solid rgba(255,255,255,.1);">
-    <div class="container">
-        <div class="row g-4 mb-4">
-            <div class="col-md-4">
-                <p class="fw-bold mb-1">ESSAM LIBERT</p>
-                <p class="small text-white-50 mb-3">UX Designer · Dispo immédiat · Liège</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widest text-white-50 mb-3">Navigation</p>
-                <div class="d-flex flex-column gap-2">
-                    <a href="/" class="small text-white-50 text-decoration-none">Accueil</a>
-                    <a href="case-study.html" class="small text-white-50 text-decoration-none">Case Study</a>
-                    <a href="manifeste.html" class="small text-white-50 text-decoration-none">Manifeste</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <p class="small fw-bold text-uppercase tracking-widests text-white-50 mb-3">Retrouvez-moi</p>
-                <a href="mailto:info@essamlibert.com" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-envelope" aria-hidden="true"></i>info@essamlibert.com
-                </a>
-                <a href="https://www.linkedin.com/in/essam-libert-b0673a38b" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn
-                </a>
-                <a href="https://www.figma.com/proto/SWCbHvDAKlID6yNduDaMsR/DAFA_App_Master_V3_Essam?node-id=145-176&scaling=scale-down&hide-ui=1" target="_blank" rel="noopener noreferrer" class="small text-white-50 text-decoration-none d-flex align-items-center gap-2">
-                    <i class="bi bi-play-circle" aria-hidden="true"></i>Prototype DAFA
-                </a>
-            </div>
-        </div>
-        <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-top:1px solid rgba(255,255,255,.1);">
-            <p class="small text-white-50 mb-0">&copy; 2026 Essam Libert.</p>
-            <a href="legal.html" class="small text-white-50 text-decoration-none">Mentions Légales &amp; RGPD</a>
-        </div>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-copy">© 2026 Essam Libert</p>
+        <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/essam-libert-b0673a38b">LinkedIn</a></li>
+            <li><a href="mailto:info@essamlibert.com">info@essamlibert.com</a></li>
+            <li><a href="/legal">Mentions légales &amp; accessibilité</a></li>
+        </ul>
     </div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-<script src="js/animations.js" defer></script>
-
 </body>
 </html>
